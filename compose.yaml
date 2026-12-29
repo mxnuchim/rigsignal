@@ -99,7 +99,7 @@ services:
     restart: "no"
     command: ["simulator", "-broker", "tcp://mosquitto:1883", "-out", "/runs/live",
               "-seed", "${SEED:-42}", "-stations", "${STATIONS:-5}", "-seconds", "${SECONDS_TO_RUN:-0}",
-              "-faults", "${FAULTS:-random}", "-fault-speed", "${FAULT_SPEED:-20}", "-faults-per-kind", "${FAULTS_PER_KIND:-24}"]
+              "-faults", "${FAULTS:-random}", "-fault-speed", "${FAULT_SPEED:-20}", "-faults-per-kind", "${FAULTS_PER_KIND:-60}"]
     user: "0:0" # writes the truth log and ledger to ./runs on the host
     volumes: ["${RUN_DIR:-./runs}:/runs"]
     ports: ["127.0.0.1:2110:2110"]

@@ -175,5 +175,1883 @@
     }
    }
   ]
+ },
+ "1": {
+  "target_per_s": 200,
+  "pumps": 50,
+  "windows": [
+   {
+    "seconds": 60.0,
+    "sent_per_s": 199.8,
+    "confirmed_per_s": 200.1,
+    "stored_per_s": 199.8,
+    "delay": {
+     "count": 12010,
+     "max_ms": 196,
+     "p50_ms": 123,
+     "p95_ms": 130,
+     "p999_ms": 188,
+     "p99_ms": 143
+    },
+    "storage_queue_bytes": {
+     "start": 5979,
+     "end": 6126,
+     "max": 6411
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 6222
+    },
+    "detector_read_per_s": 200.1,
+    "detector_late": 56.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 15.9,
+    "ingest_backlog_max": 0.0,
+    "ingest_unconfirmed_max": 35.0,
+    "mosquitto_stored_max": 71.0,
+    "commit_ms": 6.11,
+    "commits_per_s": 5.0,
+    "simulator_lag_s": 0.001,
+    "cpu_cores": {
+     "detector": 0.02,
+     "grafana": 0.04,
+     "ingest": 0.04,
+     "mosquitto": 0.01,
+     "prometheus": 0.01,
+     "rabbitmq": 0.06,
+     "simulator": 0.03,
+     "timescaledb": 0.03,
+     "writer": 0.01
+    },
+    "timeline": [
+     {
+      "t": 2,
+      "stored": 6301.0,
+      "sent": 6341.0,
+      "backlog": 0.0,
+      "unconfirmed": 35.0,
+      "mosquitto": 64.0,
+      "queue": 5979,
+      "disk_free_mb": 2920,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 8,
+      "stored": 7343.0,
+      "sent": 7383.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 71.0,
+      "queue": 6136,
+      "disk_free_mb": 2915,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 13,
+      "stored": 8383.0,
+      "sent": 8422.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6411,
+      "disk_free_mb": 2909,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 18,
+      "stored": 9413.0,
+      "sent": 9452.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 5836,
+      "disk_free_mb": 2906,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 23,
+      "stored": 10461.0,
+      "sent": 10500.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6152,
+      "disk_free_mb": 2900,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.3
+      }
+     },
+     {
+      "t": 29,
+      "stored": 11544.0,
+      "sent": 11544.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6226,
+      "disk_free_mb": 2897,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 34,
+      "stored": 12658.0,
+      "sent": 12658.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6024,
+      "disk_free_mb": 2892,
+      "cpu": {
+       "simulator": 0.1,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.1,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 40,
+      "stored": 13699.0,
+      "sent": 13739.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6110,
+      "disk_free_mb": 2884,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 45,
+      "stored": 14738.0,
+      "sent": 14778.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6131,
+      "disk_free_mb": 2878,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 50,
+      "stored": 15773.0,
+      "sent": 15813.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 65.0,
+      "queue": 6005,
+      "disk_free_mb": 2874,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.1
+      }
+     },
+     {
+      "t": 55,
+      "stored": 16850.0,
+      "sent": 16850.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 5940,
+      "disk_free_mb": 2869,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 60,
+      "stored": 17886.0,
+      "sent": 17886.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 6126,
+      "disk_free_mb": 2865,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 50,
+     "grafana": 188,
+     "ingest": 15,
+     "mosquitto": 6,
+     "prometheus": 55,
+     "rabbitmq": 135,
+     "simulator": 13,
+     "timescaledb": 45,
+     "writer": 13
+    }
+   },
+   {
+    "seconds": 60.0,
+    "sent_per_s": 200.0,
+    "confirmed_per_s": 200.4,
+    "stored_per_s": 200.1,
+    "delay": {
+     "count": 12025,
+     "max_ms": 216,
+     "p50_ms": 124,
+     "p95_ms": 131,
+     "p999_ms": 215,
+     "p99_ms": 140
+    },
+    "storage_queue_bytes": {
+     "start": 6126,
+     "end": 6300,
+     "max": 6348
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 5663
+    },
+    "detector_read_per_s": 200.4,
+    "detector_late": 67.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 16.4,
+    "ingest_backlog_max": 0.0,
+    "ingest_unconfirmed_max": 0.0,
+    "mosquitto_stored_max": 71.0,
+    "commit_ms": 5.94,
+    "commits_per_s": 5.0,
+    "simulator_lag_s": 0.004,
+    "cpu_cores": {
+     "detector": 0.18,
+     "grafana": 0.02,
+     "ingest": 0.03,
+     "mosquitto": 0.01,
+     "prometheus": 0.01,
+     "rabbitmq": 0.05,
+     "simulator": 0.03,
+     "timescaledb": 0.02,
+     "writer": 0.01
+    },
+    "timeline": [
+     {
+      "t": 2,
+      "stored": 18292.0,
+      "sent": 18292.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 6126,
+      "disk_free_mb": 2864,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 7,
+      "stored": 19337.0,
+      "sent": 19337.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6163,
+      "disk_free_mb": 2859,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 12,
+      "stored": 20373.0,
+      "sent": 20373.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 6152,
+      "disk_free_mb": 2853,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 17,
+      "stored": 21373.0,
+      "sent": 21413.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6195,
+      "disk_free_mb": 2849,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 23,
+      "stored": 22456.0,
+      "sent": 22456.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6168,
+      "disk_free_mb": 2844,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 28,
+      "stored": 23495.0,
+      "sent": 23495.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 71.0,
+      "queue": 6164,
+      "disk_free_mb": 2841,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 33,
+      "stored": 24539.0,
+      "sent": 24539.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 71.0,
+      "queue": 6167,
+      "disk_free_mb": 2838,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.1,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 38,
+      "stored": 25578.0,
+      "sent": 25578.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6233,
+      "disk_free_mb": 2832,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 44,
+      "stored": 26575.0,
+      "sent": 26615.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6311,
+      "disk_free_mb": 2828,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 49,
+      "stored": 27615.0,
+      "sent": 27655.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6348,
+      "disk_free_mb": 2825,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.1
+      }
+     },
+     {
+      "t": 54,
+      "stored": 28649.0,
+      "sent": 28689.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6307,
+      "disk_free_mb": 2820,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.2,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 59,
+      "stored": 29691.0,
+      "sent": 29731.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6300,
+      "disk_free_mb": 2816,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 63,
+     "grafana": 189,
+     "ingest": 15,
+     "mosquitto": 7,
+     "prometheus": 56,
+     "rabbitmq": 137,
+     "simulator": 13,
+     "timescaledb": 57,
+     "writer": 13
+    }
+   },
+   {
+    "seconds": 60.0,
+    "sent_per_s": 199.8,
+    "confirmed_per_s": 200.4,
+    "stored_per_s": 199.8,
+    "delay": {
+     "count": 12063,
+     "max_ms": 162,
+     "p50_ms": 123,
+     "p95_ms": 129,
+     "p999_ms": 145,
+     "p99_ms": 131
+    },
+    "storage_queue_bytes": {
+     "start": 6300,
+     "end": 0,
+     "max": 6407
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 6180
+    },
+    "detector_read_per_s": 200.4,
+    "detector_late": 59.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 15.7,
+    "ingest_backlog_max": 0.0,
+    "ingest_unconfirmed_max": 2.0,
+    "mosquitto_stored_max": 71.0,
+    "commit_ms": 5.83,
+    "commits_per_s": 5.0,
+    "simulator_lag_s": 0.004,
+    "cpu_cores": {
+     "detector": 0.01,
+     "grafana": 0.02,
+     "ingest": 0.03,
+     "mosquitto": 0.01,
+     "prometheus": 0.01,
+     "rabbitmq": 0.36,
+     "simulator": 0.03,
+     "timescaledb": 0.02,
+     "writer": 0.01
+    },
+    "timeline": [
+     {
+      "t": 2,
+      "stored": 30368.0,
+      "sent": 30368.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6300,
+      "disk_free_mb": 2814,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.4,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 7,
+      "stored": 31366.0,
+      "sent": 31406.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6407,
+      "disk_free_mb": 2808,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 13,
+      "stored": 32448.0,
+      "sent": 32448.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6065,
+      "disk_free_mb": 2803,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.5,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 18,
+      "stored": 33488.0,
+      "sent": 33528.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6312,
+      "disk_free_mb": 2799,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 23,
+      "stored": 34529.0,
+      "sent": 34569.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 6376,
+      "disk_free_mb": 2794,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.5,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.1
+      }
+     },
+     {
+      "t": 28,
+      "stored": 35570.0,
+      "sent": 35610.0,
+      "backlog": 0.0,
+      "unconfirmed": 2.0,
+      "mosquitto": 71.0,
+      "queue": 6089,
+      "disk_free_mb": 2790,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 34,
+      "stored": 36606.0,
+      "sent": 36645.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 6325,
+      "disk_free_mb": 2787,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.7,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 39,
+      "stored": 37642.0,
+      "sent": 37681.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 6201,
+      "disk_free_mb": 2782,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 44,
+      "stored": 38684.0,
+      "sent": 38723.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 63.0,
+      "queue": 0,
+      "disk_free_mb": 2778,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.8,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 49,
+      "stored": 39766.0,
+      "sent": 39766.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 71.0,
+      "queue": 0,
+      "disk_free_mb": 2774,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.1
+      }
+     },
+     {
+      "t": 54,
+      "stored": 40764.0,
+      "sent": 40802.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 62.0,
+      "queue": 0,
+      "disk_free_mb": 2769,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 1.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 60,
+      "stored": 41841.0,
+      "sent": 41841.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 64.0,
+      "queue": 0,
+      "disk_free_mb": 2766,
+      "cpu": {
+       "simulator": 0.0,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.0,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.0,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 44,
+     "grafana": 158,
+     "ingest": 18,
+     "mosquitto": 5,
+     "prometheus": 48,
+     "rabbitmq": 135,
+     "simulator": 14,
+     "timescaledb": 57,
+     "writer": 16
+    }
+   }
+  ]
+ },
+ "10": {
+  "target_per_s": 2000,
+  "pumps": 500,
+  "windows": [
+   {
+    "seconds": 60.0,
+    "sent_per_s": 1998.7,
+    "confirmed_per_s": 2003.6,
+    "stored_per_s": 2001.4,
+    "delay": {
+     "count": 120385,
+     "max_ms": 345,
+     "p50_ms": 83,
+     "p95_ms": 133,
+     "p999_ms": 323,
+     "p99_ms": 200
+    },
+    "storage_queue_bytes": {
+     "start": 22792,
+     "end": 18438,
+     "max": 31096
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 0
+    },
+    "detector_read_per_s": 2003.8,
+    "detector_late": 541.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 13.1,
+    "ingest_backlog_max": 0.0,
+    "ingest_unconfirmed_max": 120.0,
+    "mosquitto_stored_max": 116.0,
+    "commit_ms": 9.92,
+    "commits_per_s": 8.4,
+    "simulator_lag_s": 0.004,
+    "cpu_cores": {
+     "detector": 0.05,
+     "grafana": 0.01,
+     "ingest": 0.24,
+     "mosquitto": 0.05,
+     "prometheus": 0.0,
+     "rabbitmq": 0.15,
+     "simulator": 0.21,
+     "timescaledb": 0.06,
+     "writer": 0.04
+    },
+    "timeline": [
+     {
+      "t": 2,
+      "stored": 60987.0,
+      "sent": 61268.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 107.0,
+      "queue": 22792,
+      "disk_free_mb": 2630,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 8,
+      "stored": 71309.0,
+      "sent": 71548.0,
+      "backlog": 0.0,
+      "unconfirmed": 4.0,
+      "mosquitto": 108.0,
+      "queue": 24251,
+      "disk_free_mb": 2629,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 13,
+      "stored": 81814.0,
+      "sent": 81814.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 107.0,
+      "queue": 23943,
+      "disk_free_mb": 2627,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 18,
+      "stored": 91800.0,
+      "sent": 92117.0,
+      "backlog": 0.0,
+      "unconfirmed": 2.0,
+      "mosquitto": 109.0,
+      "queue": 19287,
+      "disk_free_mb": 2616,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.1
+      }
+     },
+     {
+      "t": 23,
+      "stored": 102316.0,
+      "sent": 102600.0,
+      "backlog": 0.0,
+      "unconfirmed": 35.0,
+      "mosquitto": 109.0,
+      "queue": 18960,
+      "disk_free_mb": 2613,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 28,
+      "stored": 112802.0,
+      "sent": 112882.0,
+      "backlog": 0.0,
+      "unconfirmed": 47.0,
+      "mosquitto": 116.0,
+      "queue": 24276,
+      "disk_free_mb": 2609,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 33,
+      "stored": 123032.0,
+      "sent": 123395.0,
+      "backlog": 0.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 106.0,
+      "queue": 24588,
+      "disk_free_mb": 2605,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 39,
+      "stored": 133506.0,
+      "sent": 133708.0,
+      "backlog": 0.0,
+      "unconfirmed": 31.0,
+      "mosquitto": 107.0,
+      "queue": 24630,
+      "disk_free_mb": 2589,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 44,
+      "stored": 143791.0,
+      "sent": 144031.0,
+      "backlog": 0.0,
+      "unconfirmed": 120.0,
+      "mosquitto": 110.0,
+      "queue": 31096,
+      "disk_free_mb": 2591,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 49,
+      "stored": 154020.0,
+      "sent": 154304.0,
+      "backlog": 0.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 106.0,
+      "queue": 30401,
+      "disk_free_mb": 2586,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 54,
+      "stored": 164764.0,
+      "sent": 164849.0,
+      "backlog": 0.0,
+      "unconfirmed": 39.0,
+      "mosquitto": 107.0,
+      "queue": 29738,
+      "disk_free_mb": 2584,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 59,
+      "stored": 175039.0,
+      "sent": 175320.0,
+      "backlog": 0.0,
+      "unconfirmed": 47.0,
+      "mosquitto": 107.0,
+      "queue": 18438,
+      "disk_free_mb": 2583,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 66,
+     "grafana": 191,
+     "ingest": 16,
+     "mosquitto": 6,
+     "prometheus": 57,
+     "rabbitmq": 158,
+     "simulator": 37,
+     "timescaledb": 65,
+     "writer": 13
+    }
+   },
+   {
+    "seconds": 60.0,
+    "sent_per_s": 1999.2,
+    "confirmed_per_s": 2003.9,
+    "stored_per_s": 2001.0,
+    "delay": {
+     "count": 120355,
+     "max_ms": 557,
+     "p50_ms": 82,
+     "p95_ms": 132,
+     "p999_ms": 502,
+     "p99_ms": 204
+    },
+    "storage_queue_bytes": {
+     "start": 18438,
+     "end": 31613,
+     "max": 31613
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 0
+    },
+    "detector_read_per_s": 2003.9,
+    "detector_late": 565.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 12.6,
+    "ingest_backlog_max": 1.0,
+    "ingest_unconfirmed_max": 48.0,
+    "mosquitto_stored_max": 114.0,
+    "commit_ms": 9.93,
+    "commits_per_s": 8.5,
+    "simulator_lag_s": 0.001,
+    "cpu_cores": {
+     "detector": 0.05,
+     "grafana": 0.01,
+     "ingest": 0.24,
+     "mosquitto": 0.05,
+     "prometheus": 0.01,
+     "rabbitmq": 0.15,
+     "simulator": 0.2,
+     "timescaledb": 0.07,
+     "writer": 0.03
+    },
+    "timeline": [
+     {
+      "t": 1,
+      "stored": 179238.0,
+      "sent": 179359.0,
+      "backlog": 0.0,
+      "unconfirmed": 36.0,
+      "mosquitto": 107.0,
+      "queue": 18438,
+      "disk_free_mb": 2573,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.0,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 7,
+      "stored": 189275.0,
+      "sent": 189761.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 107.0,
+      "queue": 24065,
+      "disk_free_mb": 2555,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 12,
+      "stored": 199741.0,
+      "sent": 199901.0,
+      "backlog": 0.0,
+      "unconfirmed": 48.0,
+      "mosquitto": 108.0,
+      "queue": 24231,
+      "disk_free_mb": 2553,
+      "cpu": {
+       "simulator": 0.1,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 17,
+      "stored": 210249.0,
+      "sent": 210374.0,
+      "backlog": 0.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 107.0,
+      "queue": 29270,
+      "disk_free_mb": 2540,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 22,
+      "stored": 220492.0,
+      "sent": 220692.0,
+      "backlog": 0.0,
+      "unconfirmed": 32.0,
+      "mosquitto": 109.0,
+      "queue": 23473,
+      "disk_free_mb": 2538,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 27,
+      "stored": 230966.0,
+      "sent": 231210.0,
+      "backlog": 0.0,
+      "unconfirmed": 41.0,
+      "mosquitto": 107.0,
+      "queue": 29950,
+      "disk_free_mb": 2536,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 33,
+      "stored": 241267.0,
+      "sent": 241512.0,
+      "backlog": 0.0,
+      "unconfirmed": 34.0,
+      "mosquitto": 112.0,
+      "queue": 23638,
+      "disk_free_mb": 2525,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 38,
+      "stored": 251714.0,
+      "sent": 251819.0,
+      "backlog": 1.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 114.0,
+      "queue": 24838,
+      "disk_free_mb": 2524,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 43,
+      "stored": 261936.0,
+      "sent": 262216.0,
+      "backlog": 0.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 110.0,
+      "queue": 30684,
+      "disk_free_mb": 2505,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 48,
+      "stored": 272454.0,
+      "sent": 272696.0,
+      "backlog": 0.0,
+      "unconfirmed": 33.0,
+      "mosquitto": 109.0,
+      "queue": 24969,
+      "disk_free_mb": 2518,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 53,
+      "stored": 282953.0,
+      "sent": 283041.0,
+      "backlog": 0.0,
+      "unconfirmed": 45.0,
+      "mosquitto": 107.0,
+      "queue": 31305,
+      "disk_free_mb": 2516,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 59,
+      "stored": 293456.0,
+      "sent": 293536.0,
+      "backlog": 0.0,
+      "unconfirmed": 36.0,
+      "mosquitto": 107.0,
+      "queue": 31613,
+      "disk_free_mb": 2514,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 53,
+     "grafana": 206,
+     "ingest": 16,
+     "mosquitto": 7,
+     "prometheus": 58,
+     "rabbitmq": 162,
+     "simulator": 39,
+     "timescaledb": 86,
+     "writer": 14
+    }
+   },
+   {
+    "seconds": 60.0,
+    "sent_per_s": 1999.6,
+    "confirmed_per_s": 2007.0,
+    "stored_per_s": 2002.3,
+    "delay": {
+     "count": 120422,
+     "max_ms": 431,
+     "p50_ms": 84,
+     "p95_ms": 135,
+     "p999_ms": 389,
+     "p99_ms": 281
+    },
+    "storage_queue_bytes": {
+     "start": 31613,
+     "end": 43667,
+     "max": 43667
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 0
+    },
+    "detector_read_per_s": 2003.6,
+    "detector_late": 563.0,
+    "detector_seconds_per_s": 1.0,
+    "detector_behind_s": 5.0,
+    "confirm_ms": 14.1,
+    "ingest_backlog_max": 0.0,
+    "ingest_unconfirmed_max": 45.0,
+    "mosquitto_stored_max": 116.0,
+    "commit_ms": 11.29,
+    "commits_per_s": 8.4,
+    "simulator_lag_s": 0.0,
+    "cpu_cores": {
+     "detector": 0.05,
+     "grafana": 0.01,
+     "ingest": 0.24,
+     "mosquitto": 0.06,
+     "prometheus": 0.01,
+     "rabbitmq": 0.14,
+     "simulator": 0.22,
+     "timescaledb": 0.07,
+     "writer": 0.04
+    },
+    "timeline": [
+     {
+      "t": 2,
+      "stored": 300698.0,
+      "sent": 300937.0,
+      "backlog": 0.0,
+      "unconfirmed": 35.0,
+      "mosquitto": 107.0,
+      "queue": 31613,
+      "disk_free_mb": 2498,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 7,
+      "stored": 311215.0,
+      "sent": 311497.0,
+      "backlog": 0.0,
+      "unconfirmed": 5.0,
+      "mosquitto": 109.0,
+      "queue": 24709,
+      "disk_free_mb": 2496,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 13,
+      "stored": 321677.0,
+      "sent": 321677.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 116.0,
+      "queue": 30153,
+      "disk_free_mb": 2478,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 18,
+      "stored": 331915.0,
+      "sent": 331995.0,
+      "backlog": 0.0,
+      "unconfirmed": 36.0,
+      "mosquitto": 107.0,
+      "queue": 37491,
+      "disk_free_mb": 2464,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.0,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 23,
+      "stored": 342178.0,
+      "sent": 342257.0,
+      "backlog": 0.0,
+      "unconfirmed": 38.0,
+      "mosquitto": 106.0,
+      "queue": 29795,
+      "disk_free_mb": 2462,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 28,
+      "stored": 352644.0,
+      "sent": 352764.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 112.0,
+      "queue": 30908,
+      "disk_free_mb": 2459,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 33,
+      "stored": 363210.0,
+      "sent": 363531.0,
+      "backlog": 0.0,
+      "unconfirmed": 37.0,
+      "mosquitto": 106.0,
+      "queue": 24619,
+      "disk_free_mb": 2458,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 39,
+      "stored": 373649.0,
+      "sent": 373849.0,
+      "backlog": 0.0,
+      "unconfirmed": 40.0,
+      "mosquitto": 107.0,
+      "queue": 31248,
+      "disk_free_mb": 2456,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.1,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 44,
+      "stored": 383885.0,
+      "sent": 384163.0,
+      "backlog": 0.0,
+      "unconfirmed": 45.0,
+      "mosquitto": 106.0,
+      "queue": 31261,
+      "disk_free_mb": 2437,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 49,
+      "stored": 394418.0,
+      "sent": 394696.0,
+      "backlog": 0.0,
+      "unconfirmed": 0.0,
+      "mosquitto": 108.0,
+      "queue": 35943,
+      "disk_free_mb": 2443,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.3,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 54,
+      "stored": 404641.0,
+      "sent": 404970.0,
+      "backlog": 0.0,
+      "unconfirmed": 37.0,
+      "mosquitto": 116.0,
+      "queue": 36710,
+      "disk_free_mb": 2441,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.1,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     },
+     {
+      "t": 59,
+      "stored": 415011.0,
+      "sent": 415486.0,
+      "backlog": 0.0,
+      "unconfirmed": 22.0,
+      "mosquitto": 106.0,
+      "queue": 43667,
+      "disk_free_mb": 2424,
+      "cpu": {
+       "simulator": 0.2,
+       "detector": 0.0,
+       "writer": 0.0,
+       "ingest": 0.2,
+       "timescaledb": 0.1,
+       "rabbitmq": 0.2,
+       "prometheus": 0.0,
+       "mosquitto": 0.1,
+       "grafana": 0.0
+      }
+     }
+    ],
+    "memory_mb": {
+     "detector": 47,
+     "grafana": 151,
+     "ingest": 18,
+     "mosquitto": 6,
+     "prometheus": 50,
+     "rabbitmq": 165,
+     "simulator": 40,
+     "timescaledb": 95,
+     "writer": 14
+    }
+   }
+  ]
  }
 }

@@ -16,3 +16,5 @@
 - 2026-12-29 21:48 WAT: MQTT last wills carry no time. The detector stores the second a station went offline, or alarms are stamped before the outage.
 - 2026-12-29 21:48 WAT: Grafana SQL panels need quotes around $__interval and a datasource timeInterval of 1s.
 - 2026-12-29 21:48 WAT: In scoring, a median delay of 0 s is falsy in Python and was read as "never found". Compare with None.
+- 2026-12-29 22:54 WAT: After packing, a plain SIGKILL rarely caught a message in flight and the control run lost nothing, so its zero proved nothing. The test now freezes RabbitMQ for 2 s first; the control loses 2,637.
+- 2026-12-29 22:54 WAT: Mosquitto's save interval and in-flight window are not the cause of the 50x stall. All four settings drained a 200,000 backlog at 13,000/s or more. Look at the receiver's socket queue first: unread data there means the client is slow, not the broker.
