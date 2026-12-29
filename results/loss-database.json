@@ -8,8 +8,8 @@
   "stored_but_never_sent": 0,
   "duplicates_sent": 417,
   "republished_after_failure": 0,
-  "repeats_removed_by_database": 216,
-  "repeats_removed_by_ingest": 202,
+  "repeats_removed_by_database": 217,
+  "repeats_removed_by_ingest": 201,
   "dead_lettered": 3,
-  "outage_seconds": 11.948085917
+  "outage_seconds": 11.883019209
 }

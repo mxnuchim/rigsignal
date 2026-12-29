@@ -211,8 +211,13 @@ func TestRabbitMQGracefulRestart(t *testing.T) {
 	s.wantNoLoss(s.finish("graceful", time.Since(at)))
 }
 
+// kill freezes RabbitMQ for two seconds, as an overloaded host would, then kills
+// it. Without the freeze a kill rarely catches a message in flight, and the
+// control cannot show a loss.
 func (s *stack) kill() time.Duration {
 	at := time.Now()
+	s.must("pause", "rabbitmq")
+	time.Sleep(2 * time.Second)
 	s.must("kill", "-s", "KILL", "rabbitmq")
 	time.Sleep(downAtMin)
 	s.must("start", "rabbitmq")

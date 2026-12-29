@@ -7,9 +7,9 @@
   "never_accepted_by_mqtt_broker": 0,
   "stored_but_never_sent": 0,
   "duplicates_sent": 417,
-  "republished_after_failure": 228,
-  "repeats_removed_by_database": 279,
-  "repeats_removed_by_ingest": 170,
+  "republished_after_failure": 13762,
+  "repeats_removed_by_database": 687,
+  "repeats_removed_by_ingest": 169,
   "dead_lettered": 0,
-  "outage_seconds": 18.357298917
+  "outage_seconds": 22.881569417
 }

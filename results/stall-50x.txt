@@ -1,0 +1,42 @@
+50x, packed messages: stored rate and MQTT backlog every 5 s. docker stats was also run whenever the rate dropped below 6,000/s.
+Columns: elapsed, rows stored/s, messages held by Mosquitto, readings awaiting a RabbitMQ confirm, ingest backlog, repeats removed, free disk.
+
+5s stored/s 6128 held 312 unconf 126 raw 0 dup 3 free 4.8GB
+10s stored/s 9852 held 1232 unconf 151 raw 2 dup 117 free 4.7GB
+15s stored/s 9832 held 308 unconf 198 raw 0 dup 241 free 4.6GB
+20s stored/s 9296 held 10351 unconf 7032 raw 0 dup 370 free 4.4GB
+25s stored/s 10828 held 307 unconf 101 raw 0 dup 487 free 4.5GB
+30s stored/s 10169 held 309 unconf 101 raw 0 dup 613 free 4.4GB
+35s stored/s 9795 held 308 unconf 198 raw 0 dup 716 free 4.4GB
+40s stored/s 10091 held 307 unconf 53 raw 0 dup 864 free 4.4GB
+45s stored/s 9963 held 320 unconf 90 raw 0 dup 991 free 4.4GB
+50s stored/s 9957 held 308 unconf 119 raw 0 dup 1119 free 4.4GB
+55s stored/s 10170 held 307 unconf 128 raw 0 dup 1249 free 4.4GB
+60s stored/s 9925 held 318 unconf 102 raw 0 dup 1348 free 4.3GB
+65s stored/s 9542 held 612 unconf 536 raw 0 dup 1473 free 4.3GB
+70s stored/s 10394 held 308 unconf 129 raw 0 dup 1650 free 4.3GB
+75s stored/s 9971 held 308 unconf 91 raw 0 dup 1764 free 4.2GB
+80s stored/s 10132 held 315 unconf 137 raw 0 dup 1888 free 4.2GB
+85s stored/s 9991 held 307 unconf 98 raw 0 dup 1995 free 4.2GB
+90s stored/s 9343 held 308 unconf 710 raw 0 dup 2110 free 4.2GB
+95s stored/s 4957 held 308 unconf 403 raw 0 dup 2192 free 4.1GB
+106s stored/s 10982 held 24651 unconf 454 raw 0 dup 2471 free 4.1GB
+111s stored/s 8341 held 24651 unconf 484 raw 0 dup 2573 free 4.1GB
+116s stored/s 11027 held 28468 unconf 208 raw 0 dup 2701 free 4.0GB
+121s stored/s 14131 held 15266 unconf 250 raw 0 dup 2885 free 4.0GB
+126s stored/s 10196 held 307 unconf 163 raw 0 dup 3007 free 3.9GB
+131s stored/s 10167 held 308 unconf 309 raw 0 dup 3135 free 3.9GB
+136s stored/s 8516 held 2953 unconf 306 raw 0 dup 3246 free 3.9GB
+141s stored/s 11438 held 316 unconf 0 raw 0 dup 3379 free 3.9GB
+146s stored/s 9934 held 307 unconf 0 raw 0 dup 3523 free 3.9GB
+151s stored/s 9930 held 1537 unconf 1 raw 2 dup 3656 free 3.8GB
+156s stored/s 9243 held 307 unconf 382 raw 0 dup 3785 free 3.8GB
+162s stored/s 6789 held 6003 unconf 330 raw 0 dup 3882 free 3.8GB
+167s stored/s 13847 held 13004 unconf 136 raw 0 dup 4062 free 3.7GB
+172s stored/s 9928 held 309 unconf 380 raw 0 dup 4172 free 3.7GB
+177s stored/s 2493 held 309 unconf 537 raw 0 dup 4219 free 3.7GB
+189s stored/s 7100 held 76617 unconf 106 raw 0 dup 4397 free 3.6GB
+194s stored/s 5719 held 74653 unconf 729 raw 0 dup 4457 free 3.6GB
+216s stored/s 2795 held 224005 unconf 0 raw 0 dup 4584 free 3.5GB
+227s stored/s 1060 held 265592 unconf 0 raw 0 dup 4626 free 2.3GB
+238s stored/s 4823 held 337537 unconf 157 raw 0 dup 4769 free 2.3GB

@@ -64,13 +64,20 @@ def usage():
 def window(seconds):
     get("http://127.0.0.1:2112/delays?reset=1")
     q0, (t0, a) = queues(), snapshot()
-    samples, depths, waits, done = [], [], [], threading.Event()
+    samples, depths, waits, line, done = [], [], [], [], threading.Event()
 
     def sample():
         while not done.is_set():
+            if shutil.disk_usage(ROOT).free < 1.2e9:  # never fill the owner's disk
+                print("under 1.2 GB of disk free; abandoning this run", flush=True)
+                (ROOT / "runs" / "aborted.json").write_text(json.dumps(line))
+                compose("down", "-v", "-t", "3")
+                os._exit(1)
             samples.append(usage())
             depths.append(queues())
             waits.append((metric("ingest", "ingest_backlog"), metric("ingest", "ingest_unconfirmed"), metric("ingest", 'mosquitto_sys{name="stored"}')))
+            line.append(dict(t=round(time.time() - t0), stored=metric("writer", "writer_rows_committed_total"), sent=metric("simulator", "sim_readings_sent_total"), backlog=waits[-1][0], unconfirmed=waits[-1][1],
+                             mosquitto=waits[-1][2], queue=depths[-1].get("q.storage", 0), disk_free_mb=round(shutil.disk_usage(ROOT).free / 1e6), cpu={k: round(v[0], 1) for k, v in samples[-1].items()}))
             done.wait(3)
 
     th = threading.Thread(target=sample)
@@ -91,7 +98,7 @@ def window(seconds):
                 confirm_ms=round(1000 * d["confirm_time"] / max(1, d["confirms"]), 1), ingest_backlog_max=max(w[0] for w in waits), ingest_unconfirmed_max=max(w[1] for w in waits),
                 mosquitto_stored_max=max(w[2] for w in waits), commit_ms=round(1000 * d["commit_time"] / max(1, d["commits"]), 2), commits_per_s=round(d["commits"] / dt, 1), simulator_lag_s=round(lag, 3),
                 cpu_cores={n: round(sum(s[n][0] for s in samples if n in s) / sum(n in s for s in samples), 2) for n in sorted(names)},
-                memory_mb={n: round(max(s[n][1] for s in samples if n in s)) for n in sorted(names)})
+                timeline=line, memory_mb={n: round(max(s[n][1] for s in samples if n in s)) for n in sorted(names)})
 
 
 def show(level, w):

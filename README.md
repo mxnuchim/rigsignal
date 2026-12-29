@@ -8,7 +8,10 @@ It is a portfolio project in Go and Python. **All data is simulated.** Every num
 
 ## Results against targets
 
-TARGETS
+<!-- targets -->
+<!-- /targets -->
+
+The short version: it loses nothing, and its alarms are few and mostly right. It handles 50 times normal traffic for minutes, but not indefinitely on this laptop.
 
 ## Run it
 
@@ -63,7 +66,13 @@ Thresholds were tuned on one set of simulated days and scored on others. Every m
 <!-- detection -->
 <!-- /detection -->
 
-DETECTION_NOTES
+**The combined method wins, so that is what runs.** It joins fixed limits and jump checks with EWMA, a running average that notices slow drift.
+
+- **Simple rules were the best single method.** They raised no false alarms and found almost everything, but noticed slow faults hours later.
+- **EWMA and CUSUM alone missed more than half of the spikes.** They are built for slow change.
+- CUSUM's best setting was at the edge of the range I searched, so it may do better than shown.
+- My first scoring run missed the false-alarm target. I fixed a bug, gave it more fault-free days to tune on, and scored again on new, unseen days. The first result is kept in [`detection-first-attempt.json`](results/detection-first-attempt.json).
+- "Stuck", "missing" and "impossible value" checks are shared by every method.
 
 **Bad sensor or failing pump?** Verdicts from the combined method on the same faults:
 
@@ -76,7 +85,13 @@ DETECTION_NOTES
 
 ## Load test
 
-LOAD_NOTES
+1x is 200 readings/s from 50 pumps. 50x is 10,000 readings/s from 2,500 pumps. Delay is from the gateway sending a reading to the database committing it, and each figure is the worst of its minutes.
+
+**The first bottleneck was RabbitMQ confirming messages one at a time.** At 50x, readings waiting for a confirm sat at their limit of 10,000 while ingest itself had almost nothing queued. The backlog moved into Mosquitto, which hit its memory limit, and throughput collapsed.
+
+**The fix was to pack up to 100 readings into each message.** "baseline" below is before and "packed" is after.
+
+**What still fails:** at 50x, five minutes is too long. In three long runs it stalled between about 3 and 5 minutes in. By then the laptop was overloaded (load average 28 to 33 on 8 cores, with the simulator alone using over 3) and ingest had stopped keeping up with its MQTT connection. I can't tell which of those causes the other without moving the load generator to a second machine. The disk was also nearly full during the 300 s run in the table. A later run with free space stalled too: [`stall-50x.txt`](results/stall-50x.txt).
 
 <!-- load -->
 <!-- /load -->
@@ -88,7 +103,7 @@ LOAD_NOTES
 - The baseline is learned from one fault-free day. A real one needs months, covering seasons and operating modes.
 - One node each of Mosquitto, RabbitMQ and TimescaleDB. A lost disk loses data.
 - Mosquitto saves its queue every 10 seconds, so a Mosquitto crash can lose the last few seconds. I did not test this.
-- The load generator ran on the same laptop as the pipeline.
+- The load generator ran on the same laptop as the pipeline, which had little free memory. Some slow minutes are probably the laptop, but they are reported as measured.
 - I used published summaries of ISA-18.2, not the standard itself.
 
 ## What a real deployment still needs

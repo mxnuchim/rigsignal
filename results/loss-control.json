@@ -2,14 +2,14 @@
   "scenario": "control",
   "readings_per_second": 2000,
   "sent": 89967,
-  "stored": 89887,
-  "lost": 80,
+  "stored": 87330,
+  "lost": 2637,
   "never_accepted_by_mqtt_broker": 0,
   "stored_but_never_sent": 0,
   "duplicates_sent": 417,
-  "republished_after_failure": 6,
-  "repeats_removed_by_database": 424,
-  "repeats_removed_by_ingest": 225,
+  "republished_after_failure": 273,
+  "repeats_removed_by_database": 606,
+  "repeats_removed_by_ingest": 128,
   "dead_lettered": 0,
-  "outage_seconds": 18.388802083
+  "outage_seconds": 22.922173083
 }

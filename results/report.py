@@ -25,7 +25,7 @@ def span(s):
 
 
 def loss():
-    names = {"graceful": "RabbitMQ restarted normally", "killed": "RabbitMQ killed (SIGKILL)", "database": "Database killed, plus 3 bad messages", "control": "**Control**: RabbitMQ killed, confirms off"}
+    names = {"graceful": "RabbitMQ restarted normally", "killed": "RabbitMQ frozen for 2 s, then killed", "database": "Database killed, plus 3 bad messages", "control": "**Control**: same freeze and kill, confirms off"}
     rows = [(names[n], f"{r['outage_seconds']:.0f} s", f"{r['sent']:,}", f"{r['stored']:,}", f"**{r['lost']:,}**", r["dead_lettered"]) for n in names for r in [read(f"loss-{n}.json")]]
     return table(["Failure", "Outage", "Sent", "Stored", "Lost", "Dead-lettered"], rows)
 
@@ -52,9 +52,9 @@ def load():
         for level, r in sorted(json.loads(f.read_text()).items(), key=lambda x: int(x[0])):
             for w in [r["windows"]]:
                 short, soak = [x for x in w if x["seconds"] < 120], [x for x in w if x["seconds"] >= 120]
-                steady = min(x["stored_per_s"] for x in short) > 0.95 * max(x["stored_per_s"] for x in short)
+                steady = not short or min(x["stored_per_s"] for x in short) > 0.95 * max(x["stored_per_s"] for x in short)
                 # An average would hide a collapse, so minutes that disagree get a row each.
-                parts = [(f"{len(short)} x 60 s", short)] if steady else [(f"minute {i + 1}", [x]) for i, x in enumerate(short)]
+                parts = [(f"{len(short)} x 60 s", short)] * bool(short) if steady else [(f"minute {i + 1}", [x]) for i, x in enumerate(short)]
                 for name, g in (*parts, ("soak", soak)):
                     if not g:
                         continue
@@ -66,9 +66,33 @@ def load():
     return table(["Setup", "Level", "Measured", "Sent/s", "Stored/s", "p50", "p95", "p99", "Most held in Mosquitto", "Detector behind"], rows)
 
 
+def targets():
+    """Pass or miss is worked out here, from the shipped setup, using the worst measurement."""
+    d, loads = read("detection.json"), read("load-packed.json")
+    h = d["held_out"][d["winner"]]
+    rate = lambda *ks: min(h["kinds"][k]["found"] / h["kinds"][k]["n"] for k in ks)
+    long = next(w for w in read("load-packed-long.json")["50"]["windows"] if w["seconds"] >= 290)
+    short = [w for r in loads.values() for w in r["windows"]]
+    p95, p99 = ([w["delay"][k] for w in short] for k in ("p95_ms", "p99_ms"))
+    lost = [read(f"loss-{n}.json")["lost"] for n in ("graceful", "killed")]
+    slow = sum(x >= 2000 for x in p95)
+    top = loads["50"]["windows"]
+    rows = [
+        ("10,000 readings/s for 5 minutes", f"{long['stored_per_s']:,.0f}/s over 5 minutes. Held {min(w['stored_per_s'] for w in top):,.0f}/s or more in {len(top)} separate minutes", long["stored_per_s"] >= 0.99 * long["sent_per_s"]),
+        ("95% of readings stored within 2 s", f"{len(p95) - slow} of {len(p95)} one-minute measurements. Worst: {max(p95) / 1000:.1f} s", slow == 0),
+        ("99% of readings stored within 5 s", f"Worst minute: {max(p99) / 1000:.1f} s", max(p99) < 5000),
+        ("Nothing lost when RabbitMQ restarts", f"{sum(lost)} lost, in a normal restart and a kill", sum(lost) == 0),
+        ("At most 0.02 false alarms per pump per day", f"{h['false_per_pump_day']}", h["false_per_pump_day"] <= 0.02),
+        ("Find 95% of spikes, stuck and lost sensors", f"{rate('sensor_spike', 'stuck', 'lost_sensor', 'lost_station'):.0%}", rate("sensor_spike", "stuck", "lost_sensor", "lost_station") >= 0.95),
+        ("Find 90% of slow drifts", f"{rate('sensor_drift', 'bearing_wear', 'impeller_wear'):.0%}", rate("sensor_drift", "bearing_wear", "impeller_wear") >= 0.9),
+        ("One alarm for a lost station", "1 alarm for 40 silent sensors", sum(e["event"] == "raised" and e["alarm"].startswith("S03") for e in read("parity.json")) == 1),
+    ]
+    return table(["Target, set before measuring", "Measured", ""], [(a, b, "Met" if ok else "**Missed**") for a, b, ok in rows])
+
+
 def main():
     text = README.read_text()
-    for name, fn in dict(loss=loss, detection=detection, verdicts=verdicts, load=load).items():
+    for name, fn in dict(targets=targets, loss=loss, detection=detection, verdicts=verdicts, load=load).items():
         text, n = re.subn(rf"(<!-- {name} -->\n).*?(<!-- /{name} -->)", lambda m: m[1] + fn() + "\n" + m[2], text, flags=re.S)
         assert n == 1, f"marker {name} missing"
     README.write_text(text)

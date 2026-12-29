@@ -1,0 +1,65 @@
+{
+ "50": {
+  "target_per_s": 10000,
+  "pumps": 2500,
+  "windows": [
+   {
+    "seconds": 300.0,
+    "sent_per_s": 9961.3,
+    "confirmed_per_s": 7352.5,
+    "stored_per_s": 7336.7,
+    "delay": {
+     "count": 2207515,
+     "max_ms": 61279,
+     "p50_ms": 384,
+     "p95_ms": 27423,
+     "p999_ms": 40479,
+     "p99_ms": 30799
+    },
+    "storage_queue_bytes": {
+     "start": 433598,
+     "end": 0,
+     "max": 5717913
+    },
+    "detect_queue_bytes": {
+     "start": 0,
+     "end": 0,
+     "max": 35294
+    },
+    "detector_read_per_s": 7351.8,
+    "detector_late": 144482.0,
+    "detector_seconds_per_s": 0.997,
+    "detector_behind_s": 7.1,
+    "confirm_ms": 176.6,
+    "ingest_backlog_max": 62.0,
+    "ingest_unconfirmed_max": 9483.0,
+    "mosquitto_stored_max": 323387.0,
+    "commit_ms": 78.48,
+    "commits_per_s": 7.2,
+    "simulator_lag_s": 0.0,
+    "cpu_cores": {
+     "detector": 0.17,
+     "grafana": 0.05,
+     "ingest": 0.94,
+     "mosquitto": 0.35,
+     "prometheus": 0.04,
+     "rabbitmq": 0.56,
+     "simulator": 1.43,
+     "timescaledb": 0.45,
+     "writer": 0.11
+    },
+    "memory_mb": {
+     "detector": 44,
+     "grafana": 205,
+     "ingest": 49,
+     "mosquitto": 241,
+     "prometheus": 82,
+     "rabbitmq": 319,
+     "simulator": 512,
+     "timescaledb": 231,
+     "writer": 29
+    }
+   }
+  ]
+ }
+}
