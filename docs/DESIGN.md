@@ -233,3 +233,12 @@ ISA-18.2 treats an alarm as something that needs a timely operator response. Wha
 | 8 GB laptop runs everything | Memory limits per container; results claimed for this machine only |
 | Single broker and database | A lost disk loses data. Real deployments need replication |
 | Mosquitto keeps its queue in memory between saves | A Mosquitto crash can lose up to one save interval. Listed as a limitation |
+
+## Changes made after measuring
+
+The targets above are unchanged. These parts of the design are not as first written:
+
+| Change | Why |
+|---|---|
+| Ingest packs up to 100 readings into one RabbitMQ message, waiting at most 10 ms | At 50x, one message per reading was the first bottleneck: readings waited for RabbitMQ to confirm them |
+| RabbitMQ queue limits are in bytes, not messages | A message now holds between 1 and 100 readings |

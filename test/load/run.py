@@ -36,12 +36,14 @@ def metric(service, name):
 
 
 def queues():
+    """Bytes waiting in each queue. Messages hold a varying number of readings, so counting them would mislead."""
     text = get("http://127.0.0.1:15692/metrics")
-    return {q: int(float(v)) for q, v in re.findall(r'^rabbitmq_queue_messages\{[^}]*queue="(q\.\w+)"[^}]*\} (\S+)$', text, re.M)}
+    return {q: int(float(v)) for q, v in re.findall(r'^rabbitmq_queue_messages_bytes\{[^}]*queue="(q\.\w+)"[^}]*\} (\S+)$', text, re.M)}
 
 
 COUNTERS = {"sent": ("simulator", "sim_readings_sent_total"), "confirmed": ("ingest", "ingest_confirmed_total"), "stored": ("writer", "writer_rows_committed_total"),
             "detector_read": ("detector", "detector_readings_total"), "detector_late": ("detector", "detector_late_total"), "detector_seconds": ("detector", "detector_seconds_processed_total"),
+            "confirms": ("ingest", "ingest_confirm_seconds_count"), "confirm_time": ("ingest", "ingest_confirm_seconds_sum"),
             "commits": ("writer", "writer_commit_seconds_count"), "commit_time": ("writer", "writer_commit_seconds_sum")}
 
 
@@ -62,12 +64,13 @@ def usage():
 def window(seconds):
     get("http://127.0.0.1:2112/delays?reset=1")
     q0, (t0, a) = queues(), snapshot()
-    samples, depths, done = [], [], threading.Event()
+    samples, depths, waits, done = [], [], [], threading.Event()
 
     def sample():
         while not done.is_set():
             samples.append(usage())
             depths.append(queues())
+            waits.append((metric("ingest", "ingest_backlog"), metric("ingest", "ingest_unconfirmed"), metric("ingest", 'mosquitto_sys{name="stored"}')))
             done.wait(3)
 
     th = threading.Thread(target=sample)
@@ -82,18 +85,27 @@ def window(seconds):
     d = {k: b[k] - a[k] for k in a}
     names = {n for s in samples for n in s}
     return dict(seconds=round(dt, 1), sent_per_s=round(d["sent"] / dt, 1), confirmed_per_s=round(d["confirmed"] / dt, 1), stored_per_s=round(d["stored"] / dt, 1), delay=delays,
-                storage_queue=dict(start=q0.get("q.storage", 0), end=q1.get("q.storage", 0), max=max(x.get("q.storage", 0) for x in depths)),
-                detect_queue=dict(start=q0.get("q.detect", 0), end=q1.get("q.detect", 0), max=max(x.get("q.detect", 0) for x in depths)),
+                storage_queue_bytes=dict(start=q0.get("q.storage", 0), end=q1.get("q.storage", 0), max=max(x.get("q.storage", 0) for x in depths)),
+                detect_queue_bytes=dict(start=q0.get("q.detect", 0), end=q1.get("q.detect", 0), max=max(x.get("q.detect", 0) for x in depths)),
                 detector_read_per_s=round(d["detector_read"] / dt, 1), detector_late=d["detector_late"], detector_seconds_per_s=round(d["detector_seconds"] / dt, 3), detector_behind_s=round(behind, 1),
-                commit_ms=round(1000 * d["commit_time"] / max(1, d["commits"]), 2), commits_per_s=round(d["commits"] / dt, 1), simulator_lag_s=round(lag, 3),
+                confirm_ms=round(1000 * d["confirm_time"] / max(1, d["confirms"]), 1), ingest_backlog_max=max(w[0] for w in waits), ingest_unconfirmed_max=max(w[1] for w in waits),
+                mosquitto_stored_max=max(w[2] for w in waits), commit_ms=round(1000 * d["commit_time"] / max(1, d["commits"]), 2), commits_per_s=round(d["commits"] / dt, 1), simulator_lag_s=round(lag, 3),
                 cpu_cores={n: round(sum(s[n][0] for s in samples if n in s) / sum(n in s for s in samples), 2) for n in sorted(names)},
                 memory_mb={n: round(max(s[n][1] for s in samples if n in s)) for n in sorted(names)})
 
 
 def show(level, w):
     print(f"{level:>4}x sent {w['sent_per_s']:>8} stored {w['stored_per_s']:>8}/s  p50 {w['delay']['p50_ms']} p95 {w['delay']['p95_ms']} p99 {w['delay']['p99_ms']} max {w['delay']['max_ms']} ms  "
-          f"storage q {w['storage_queue']}  detect q {w['detect_queue']} behind {w['detector_behind_s']} s  sim lag {w['simulator_lag_s']}", flush=True)
+          f"storage q {w['storage_queue_bytes']}  detect q {w['detect_queue_bytes']} behind {w['detector_behind_s']} s  sim lag {w['simulator_lag_s']}", flush=True)
+    print(f"      confirm {w['confirm_ms']} ms, ingest backlog {w['ingest_backlog_max']}, unconfirmed {w['ingest_unconfirmed_max']}, mosquitto holds {w['mosquitto_stored_max']}, commit {w['commit_ms']} ms", flush=True)
     print("      cpu", w["cpu_cores"], "mem", w["memory_mb"], flush=True)
+
+
+def check_disk(gb):
+    free = shutil.disk_usage(ROOT).free / 1e9
+    if free < gb:
+        compose("down", "-v", "-t", "3")
+        raise SystemExit(f"{free:.1f} GB of disk free, need {gb}; stopped and removed the test data")
 
 
 def main():
@@ -109,15 +121,15 @@ def main():
     out = ROOT / "results" / f"load-{a.label}.json"
     result = json.loads(out.read_text()) if out.exists() else {}
     for level in a.levels:
-        if shutil.disk_usage(ROOT).free < 2e9:
-            raise SystemExit("less than 2 GB of disk free; stopping")
         compose("down", "-v", "-t", "3")
+        check_disk(2)
         env = {"STATIONS": str(5 * level), "FAULTS": "none", "COMMISSION_EVERY": "10" if level < 10 else "60"}
         compose("up", "-d", "--wait", "ingest", "writer", "detector", "prometheus", "grafana", env=env)
         compose("up", "-d", "--no-deps", "simulator", env=env)
         time.sleep(a.warmup)
         runs = []
         for seconds in [a.seconds] * a.windows + ([a.soak] if a.soak and level == a.levels[-1] else []):
+            check_disk(1)
             runs.append(window(seconds))
             show(level, runs[-1])
         result[str(level)] = dict(target_per_s=200 * level, pumps=50 * level, windows=runs)

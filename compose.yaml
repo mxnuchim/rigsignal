@@ -83,6 +83,7 @@ services:
       AMQP_URL: amqp://rig:rig-dev-only@rabbitmq:5672/
       MQTT_URL: tcp://mosquitto:1883
       INGEST_UNSAFE: ${INGEST_UNSAFE:-false}
+      PUBLISH_BATCH: ${PUBLISH_BATCH:-100} # readings per RabbitMQ message
     ports: ["127.0.0.1:2111:2111"]
     depends_on:
       mosquitto: { condition: service_healthy }
@@ -94,6 +95,7 @@ services:
 
   simulator:
     <<: *go
+    mem_limit: 512m
     restart: "no"
     command: ["simulator", "-broker", "tcp://mosquitto:1883", "-out", "/runs/live",
               "-seed", "${SEED:-42}", "-stations", "${STATIONS:-5}", "-seconds", "${SECONDS_TO_RUN:-0}",
@@ -162,7 +164,7 @@ services:
       - grafana:/var/lib/grafana
     ports: ["127.0.0.1:3000:3000"]
     restart: unless-stopped
-    mem_limit: 384m
+    mem_limit: 512m
 
 volumes:
   commission:

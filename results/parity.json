@@ -1,40 +1,58 @@
-{
- "both": [
-  [
-   "S01/P02/pressure",
-   "sensor"
-  ],
-  [
-   "S01/P05/flow",
-   "sensor"
-  ],
-  [
-   "S02/P04/temperature",
-   "sensor"
-  ],
-  [
-   "S03#link",
-   "connection"
-  ],
-  [
-   "S04/P06",
-   "equipment"
-  ],
-  [
-   "S05/P03/vibration",
-   "connection"
-  ]
- ],
- "only_offline": [
-  [
-   "S05/P08",
-   "equipment"
-  ]
- ],
- "only_live": [
-  [
-   "S05/P08",
-   "undetermined"
-  ]
- ]
-}
+[
+ {
+  "alarm": "S01/P05/flow",
+  "event": "raised",
+  "offline_s": 45,
+  "live_s": 45,
+  "ok": true
+ },
+ {
+  "alarm": "S02/P04/temperature",
+  "event": "raised",
+  "offline_s": 52,
+  "live_s": 52,
+  "ok": true
+ },
+ {
+  "alarm": "S05/P08",
+  "event": "raised",
+  "offline_s": 52,
+  "live_s": 52,
+  "ok": true
+ },
+ {
+  "alarm": "S05/P03/vibration",
+  "event": "raised",
+  "offline_s": 54,
+  "live_s": 54,
+  "ok": true
+ },
+ {
+  "alarm": "S03#link",
+  "event": "raised",
+  "offline_s": 74,
+  "live_s": 60,
+  "ok": true
+ },
+ {
+  "alarm": "S04/P06",
+  "event": "raised",
+  "offline_s": 85,
+  "live_s": 85,
+  "ok": true
+ },
+ {
+  "alarm": "S01/P02/pressure",
+  "event": "raised",
+  "offline_s": 90,
+  "live_s": 91,
+  "ok": true
+ },
+ {
+  "alarm": "S05/P08",
+  "event": "upgraded",
+  "offline_s": 239,
+  "live_s": 239,
+  "ok": true
+ }
+]

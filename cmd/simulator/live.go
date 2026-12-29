@@ -83,7 +83,7 @@ type gateway struct {
 func newGateway(o options, idx int, boot int64) *gateway {
 	g := &gateway{o: o, idx: idx, name: sim.StationName(idx), boot: boot,
 		delivery: sim.NewDelivery(o.cfg.Seed, idx), in: make(chan []outgoing, 600),
-		tokens: make(chan inflight, 60000), seq: make([]int64, o.cfg.PumpsPer*sim.NumSignals),
+		tokens: make(chan inflight, 4000), seq: make([]int64, o.cfg.PumpsPer*sim.NumSignals),
 		dropped: map[string][]int64{}, unacked: map[string][]int64{}}
 	status := func(on bool) []byte {
 		b, _ := json.Marshal(msg.Status{Station: g.name, Online: on, TS: time.Now().UnixMilli()})

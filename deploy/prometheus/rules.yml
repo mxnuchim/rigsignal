@@ -7,7 +7,7 @@ groups:
         for: 30s
         annotations: { summary: "No data from {{ $labels.station }} for over a minute", runbook: docs/RUNBOOK-station-data-stopped.md }
       - alert: StorageQueueGrowing
-        expr: rabbitmq_queue_messages{queue="q.storage"} > 10000 and deriv(rabbitmq_queue_messages{queue="q.storage"}[2m]) > 0
+        expr: rabbitmq_queue_messages_bytes{queue="q.storage"} > 2e6 and deriv(rabbitmq_queue_messages_bytes{queue="q.storage"}[2m]) > 0
         for: 2m
         annotations: { summary: "The writer is falling behind" }
       - alert: DeadLetters

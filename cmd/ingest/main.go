@@ -35,6 +35,8 @@ var (
 	mLate     = promauto.NewCounter(prometheus.CounterOpts{Name: "ingest_late_total", Help: "Readings more than 10 s old."})
 	mRetry    = promauto.NewCounter(prometheus.CounterOpts{Name: "ingest_publish_retries_total", Help: "Readings published again after a nack or lost connection."})
 	mWaiting  = promauto.NewGauge(prometheus.GaugeOpts{Name: "ingest_unconfirmed", Help: "Readings held in memory awaiting a confirm."})
+	mBacklog  = promauto.NewGauge(prometheus.GaugeOpts{Name: "ingest_backlog", Help: "MQTT messages received but not yet checked."})
+	mConfirm  = promauto.NewHistogram(prometheus.HistogramOpts{Name: "ingest_confirm_seconds", Help: "Time from publish to RabbitMQ confirm.", Buckets: prometheus.ExponentialBuckets(0.001, 2, 16)})
 	mUp       = promauto.NewGaugeVec(prometheus.GaugeOpts{Name: "ingest_connected", Help: "1 when connected."}, []string{"to"})
 	mStation  = promauto.NewGaugeVec(prometheus.GaugeOpts{Name: "station_online", Help: "Station link state from MQTT birth and last will."}, []string{"station"})
 	mLastSeen = promauto.NewGaugeVec(prometheus.GaugeOpts{Name: "station_last_reading_timestamp_seconds", Help: "Source time of the newest reading from a station."}, []string{"station"})
@@ -122,6 +124,7 @@ func (s *service) handle(m mqtt.Message) {
 	s.out <- rmq.Item{Key: msg.KeyReading, Body: body, OnSafe: func() {
 		s.seen.Confirm(key, boot, seq)
 		m.Ack()
+		mConfirm.Observe(time.Since(now).Seconds())
 		mSafe.Inc()
 		mWaiting.Dec()
 	}}
@@ -169,11 +172,14 @@ func main() {
 	// blocks and keep-alives survive a long RabbitMQ outage.
 	s := &service{seen: dedupe.NewFilter(), raw: make(chan mqtt.Message, 20000), out: make(chan rmq.Item, 1000), lastSeen: map[string]int64{}}
 	pub := &rmq.Publisher{URL: env.Str("AMQP_URL", "amqp://rig:rig-dev-only@localhost:5672/"), Unsafe: unsafe,
-		MaxStorage: env.Int("STORAGE_QUEUE_MAX", 2000000), MaxDetect: env.Int("DETECT_QUEUE_MAX", 200000),
+		MaxStorage: env.Int("STORAGE_QUEUE_BYTES", rmq.StorageBytes), MaxDetect: env.Int("DETECT_QUEUE_BYTES", rmq.DetectBytes),
 		OnRetry: func(n int) { mRetry.Add(float64(n)) }, OnUp: func(up bool) { setUp("rabbitmq", up) }}
-	go pub.Run(ctx, s.out)
+	packed := make(chan rmq.Item, 100)
+	go rmq.Pack(s.out, packed, env.Int("PUBLISH_BATCH", 100), env.Dur("PUBLISH_LINGER", 10*time.Millisecond))
+	go pub.Run(ctx, packed)
 	go func() {
 		for m := range s.raw {
+			mBacklog.Set(float64(len(s.raw)))
 			s.handle(m)
 		}
 	}()

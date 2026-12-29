@@ -126,7 +126,7 @@
    "id": 3,
    "type": "stat",
    "title": "Storage queue",
-   "description": "Messages in the storage queue. Should stay near zero.",
+   "description": "Data waiting for the database. Should stay near zero. 1 MB is about 5,000 readings.",
    "datasource": {
     "type": "prometheus",
     "uid": "prom"
@@ -140,7 +140,7 @@
    "targets": [
     {
      "refId": "a",
-     "expr": "rabbitmq_queue_messages{queue=\"q.storage\"}",
+     "expr": "rabbitmq_queue_messages_bytes{queue=\"q.storage\"}",
      "legendFormat": "a",
      "datasource": {
       "type": "prometheus",
@@ -150,7 +150,7 @@
    ],
    "fieldConfig": {
     "defaults": {
-     "unit": "short",
+     "unit": "decbytes",
      "color": {
       "mode": "thresholds"
      },
@@ -164,11 +164,11 @@
        },
        {
         "color": "#d28e05",
-        "value": 10000
+        "value": 2000000.0
        },
        {
         "color": "#eb6263",
-        "value": 100000
+        "value": 20000000.0
        }
       ]
      }
@@ -625,7 +625,7 @@
   {
    "id": 9,
    "type": "timeseries",
-   "title": "Messages waiting in RabbitMQ",
+   "title": "Data waiting in RabbitMQ",
    "description": "Storage never drops. Detection drops the oldest when full.",
    "datasource": {
     "type": "prometheus",
@@ -640,7 +640,7 @@
    "targets": [
     {
      "refId": "Storage",
-     "expr": "rabbitmq_queue_messages{queue=\"q.storage\"}",
+     "expr": "rabbitmq_queue_messages_bytes{queue=\"q.storage\"}",
      "legendFormat": "Storage",
      "datasource": {
       "type": "prometheus",
@@ -649,7 +649,7 @@
     },
     {
      "refId": "Detection",
-     "expr": "rabbitmq_queue_messages{queue=\"q.detect\"}",
+     "expr": "rabbitmq_queue_messages_bytes{queue=\"q.detect\"}",
      "legendFormat": "Detection",
      "datasource": {
       "type": "prometheus",
@@ -659,7 +659,7 @@
    ],
    "fieldConfig": {
     "defaults": {
-     "unit": "short",
+     "unit": "decbytes",
      "color": {
       "mode": "fixed",
       "fixedColor": "#338ced"

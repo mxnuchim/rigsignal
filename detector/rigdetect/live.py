@@ -23,6 +23,7 @@ WAIT_S = 5  # how long to wait for out-of-order readings
 INDEX = {s: i for i, s in enumerate(SIGNALS)}
 
 READINGS = Counter("detector_readings_total", "Readings received")
+UNREADABLE = Counter("detector_unreadable_total", "Readings that could not be understood")
 LATE = Counter("detector_late_total", "Readings too late for live detection")
 TICKS = Counter("detector_seconds_processed_total", "Seconds of plant time processed")
 STEP = Histogram("detector_step_seconds", "Time to process one second of data", buckets=[0.0001 * 2**i for i in range(14)])
@@ -31,6 +32,21 @@ EVENTS = Counter("alarm_events_total", "Alarm state changes", ["event", "priorit
 OPEN = Gauge("alarms_open", "Open alarms", ["priority"])
 SUPPRESSED = Gauge("alarms_suppressed", "Alarms suppressed by design since start")
 UP = Gauge("detector_connected", "1 when connected", ["to"])
+
+
+def parse(body):
+    """Readings in a message: one JSON object per line. Returns them and how many lines were unusable."""
+    try:
+        got = orjson.loads(b"[" + body.replace(b"\n", b",") + b"]")
+    except orjson.JSONDecodeError:
+        got = []
+        for line in body.split(b"\n"):
+            try:
+                got.append(orjson.loads(line))
+            except orjson.JSONDecodeError:
+                got.append(None)
+    good = [r for r in got if isinstance(r, dict) and {"st", "pu", "sg", "ts", "v"} <= r.keys() and r["sg"] in INDEX]
+    return good, len(got) - len(good)
 
 
 class Assembler:
@@ -191,23 +207,26 @@ def main():
     def on_message(ch, method, _props, body):
         nonlocal heard, tag
         tag, heard = method.delivery_tag, time.monotonic()
-        r = orjson.loads(body)
         if method.routing_key == "status":
+            r = orjson.loads(body)
             s = int(r["st"][1:]) - 1
             if r["online"]:
                 offline.pop(s, None)
             elif 0 <= s < stations:
                 offline[s] = r["ts"] // 1000
             return
-        READINGS.inc()
-        if not asm.add(r):
-            LATE.inc()
+        readings, bad = parse(body)
+        READINGS.inc(len(readings))
+        if bad:
+            UNREADABLE.inc(bad)
+        if late := sum(not asm.add(r) for r in readings):
+            LATE.inc(late)
 
     while True:
         try:
             conn = pika.BlockingConnection(pika.URLParameters(os.environ["AMQP_URL"]))
             ch = conn.channel()
-            ch.basic_qos(prefetch_count=4000)
+            ch.basic_qos(prefetch_count=500)
             ch.basic_consume("q.detect", on_message)
             UP.labels("rabbitmq").set(1)
             log.info("consuming")

@@ -2,6 +2,7 @@
 package rmq
 
 import (
+	"bytes"
 	"context"
 	"log"
 	"time"
@@ -11,7 +12,8 @@ import (
 	"rigsignal/internal/msg"
 )
 
-// Declare creates the exchange and queues. It is safe to repeat.
+// Declare creates the exchange and queues. It is safe to repeat. Queue limits
+// are in bytes, because a message can hold one reading or a hundred.
 func Declare(ch *amqp.Channel, maxStorage, maxDetect int) error {
 	if err := ch.ExchangeDeclare(msg.Exchange, "direct", true, false, false, false, nil); err != nil {
 		return err
@@ -22,12 +24,12 @@ func Declare(ch *amqp.Channel, maxStorage, maxDetect int) error {
 		args amqp.Table
 	}{
 		{msg.QueueStorage, []string{msg.KeyReading}, amqp.Table{
-			"x-queue-type": "quorum", "x-max-length": maxStorage, "x-overflow": "reject-publish",
+			"x-queue-type": "quorum", "x-max-length-bytes": maxStorage, "x-overflow": "reject-publish",
 			// The writer isolates bad rows itself. A redelivery limit would
 			// throw away good data after repeated writer crashes.
 			"x-delivery-limit": -1}},
 		{msg.QueueDetect, []string{msg.KeyReading, msg.KeyStatus}, amqp.Table{
-			"x-max-length": maxDetect, "x-overflow": "drop-head"}},
+			"x-max-length-bytes": maxDetect, "x-overflow": "drop-head"}},
 		{msg.QueueDead, []string{msg.KeyDead}, amqp.Table{"x-queue-type": "quorum", "x-delivery-limit": -1}},
 	}
 	for _, q := range queues {
@@ -43,12 +45,74 @@ func Declare(ch *amqp.Channel, maxStorage, maxDetect int) error {
 	return nil
 }
 
+// Default queue limits, about 2,000,000 and 200,000 readings.
+const (
+	StorageBytes = 400_000_000
+	DetectBytes  = 40_000_000
+)
+
 // Item is one message and what to do once it is safe.
 type Item struct {
 	Key     string
 	Body    []byte
 	Headers amqp.Table
+	N       int // readings inside, for counting
 	OnSafe  func()
+}
+
+func count(items []Item) (n int) {
+	for _, it := range items {
+		n += max(1, it.N)
+	}
+	return n
+}
+
+// Pack joins up to size readings into one message, one JSON object per line.
+// RabbitMQ's cost is per message, not per byte. Order is kept: anything that is
+// not a reading first sends what was collected. A partly filled message waits
+// at most linger.
+func Pack(in <-chan Item, out chan<- Item, size int, linger time.Duration) {
+	var group []Item
+	timer := time.NewTimer(linger)
+	flush := func() {
+		if len(group) == 0 {
+			return
+		}
+		items := group
+		bodies := make([][]byte, len(items))
+		for i := range items {
+			bodies[i] = items[i].Body
+		}
+		out <- Item{Key: msg.KeyReading, Body: bytes.Join(bodies, []byte{'\n'}), N: len(items), OnSafe: func() {
+			for _, it := range items {
+				it.OnSafe()
+			}
+		}}
+		group = nil
+	}
+	defer close(out)
+	for {
+		select {
+		case it, ok := <-in:
+			if !ok {
+				flush()
+				return
+			}
+			if it.Key != msg.KeyReading {
+				flush()
+				out <- it
+				continue
+			}
+			if len(group) == 0 {
+				timer.Reset(linger)
+			}
+			if group = append(group, it); len(group) >= size {
+				flush()
+			}
+		case <-timer.C:
+			flush()
+		}
+	}
 }
 
 type Publisher struct {
@@ -78,7 +142,7 @@ func (p *Publisher) Run(ctx context.Context, in <-chan Item) {
 			return
 		}
 		if len(retry) > 0 {
-			p.OnRetry(len(retry))
+			p.OnRetry(count(retry))
 		}
 		if time.Since(began) > 10*time.Second {
 			backoff = 200 * time.Millisecond
@@ -180,7 +244,7 @@ func (p *Publisher) session(in <-chan Item, retry []Item) (left []Item, done boo
 				return finish(it), false, err
 			}
 		case it := <-nacked:
-			p.OnRetry(1)
+			p.OnRetry(max(1, it.N))
 			time.Sleep(5 * time.Millisecond) // slow down: the storage queue is full
 			if err := send(it); err != nil {
 				return finish(it), false, err

@@ -9,3 +9,6 @@
 - 2026-12-29 21:04 WAT: First scoring attempt missed the false-alarm budget for rules and combined (0.038 on held-out seeds). Fixed a level-reset bug after outages, widened the grid, tripled fault-free tuning days, moved to fresh held-out seeds 4001-4005. Kept the first result in results/detection-first-attempt.json.
 - 2026-12-29 21:04 WAT: Written, not yet run: live detector, alarmctl, Prometheus rules, Grafana dashboards, load test, runbook, report generator.
 - 2026-12-29 21:08 WAT: UI phase research: BoardUI free components are MIT source copies (React 19, Tailwind 4, React Aria); charts, data tables and dashboard blocks are paid Pro. 21st MCP needs the user to sign in via /mcp.
+- 2026-12-29 21:48 WAT: Live-versus-offline parity check passed: 7 injected faults, 7 alarms; one lost station raised one alarm.
+- 2026-12-29 21:48 WAT: Baseline 50x: 9,987 sent/s but 4,452, 662 and 102 stored/s in three successive minutes. Unconfirmed readings sat at the 10,000 in-flight limit while ingest's own backlog was 8, so RabbitMQ confirms are the first bottleneck. Mosquitto then hit its 256 MB memory limit and throughput collapsed.
+- 2026-12-29 21:48 WAT: Fix written: ingest packs up to 100 readings into one RabbitMQ message (PUBLISH_BATCH). Queue limits, alerts and dashboards now use bytes, since messages hold a varying number of readings.

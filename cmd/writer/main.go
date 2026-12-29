@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -139,7 +140,7 @@ func (w *writer) session(ctx context.Context, url string) error {
 	if err != nil {
 		return err
 	}
-	if err := rmq.Declare(ch, env.Int("STORAGE_QUEUE_MAX", 2000000), env.Int("DETECT_QUEUE_MAX", 200000)); err != nil {
+	if err := rmq.Declare(ch, env.Int("STORAGE_QUEUE_BYTES", rmq.StorageBytes), env.Int("DETECT_QUEUE_BYTES", rmq.DetectBytes)); err != nil {
 		return err
 	}
 	if err := errors.Join(ch.Qos(w.prefetch, 0, false), ch.Confirm(false)); err != nil {
@@ -185,16 +186,18 @@ func (w *writer) session(ctx context.Context, url string) error {
 			if !ok {
 				return errors.New("rabbitmq channel closed")
 			}
-			e := &msg.Enriched{}
-			if err := json.Unmarshal(d.Body, e); err != nil || e.Station == "" {
-				if err := dead(ch, d.Body, "unreadable message"); err != nil {
-					return err
+			for line := range bytes.SplitSeq(d.Body, []byte{'\n'}) {
+				e := &msg.Enriched{}
+				if err := json.Unmarshal(line, e); err != nil || e.Station == "" {
+					if err := dead(ch, line, "unreadable message"); err != nil {
+						return err
+					}
+					continue
 				}
-			} else {
 				if len(rows) == 0 {
 					timer.Reset(w.wait)
 				}
-				rows = append(rows, row{e, d.Body})
+				rows = append(rows, row{e, line})
 			}
 			last = d.DeliveryTag
 			if len(rows) >= w.batch {
@@ -248,7 +251,7 @@ func main() {
 	}
 	setUp("timescaledb", true)
 	close(ready)
-	w := &writer{db: db, batch: env.Int("BATCH_ROWS", 1000), wait: env.Dur("BATCH_WAIT", 100*time.Millisecond), prefetch: env.Int("PREFETCH", 5000), delays: d}
+	w := &writer{db: db, batch: env.Int("BATCH_ROWS", 1000), wait: env.Dur("BATCH_WAIT", 100*time.Millisecond), prefetch: env.Int("PREFETCH", 500), delays: d}
 	for ctx.Err() == nil {
 		err := w.session(ctx, env.Str("AMQP_URL", "amqp://rig:rig-dev-only@localhost:5672/"))
 		if ctx.Err() == nil {

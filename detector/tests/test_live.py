@@ -1,6 +1,7 @@
 import numpy as np
+import orjson
 
-from rigdetect.live import WAIT_S, Assembler
+from rigdetect.live import WAIT_S, Assembler, parse
 
 
 def reading(second, v=1.0, pump="P01", signal="flow"):
@@ -26,3 +27,15 @@ def test_backlog_is_not_mistaken_for_silence():
 
 def test_unknown_pump_is_ignored():
     assert not Assembler(1, 2).add(reading(1, pump="P09"))
+
+
+def test_a_message_holds_one_reading_or_many():
+    one, two = orjson.dumps(reading(1)), orjson.dumps(reading(2))
+    assert parse(one) == ([reading(1)], 0)
+    assert parse(one + b"\n" + two) == ([reading(1), reading(2)], 0)
+
+
+def test_unreadable_lines_are_skipped_not_fatal():
+    good = orjson.dumps(reading(1))
+    assert parse(b"not json") == ([], 1)
+    assert parse(good + b"\nnot json\n{}") == ([reading(1)], 2)

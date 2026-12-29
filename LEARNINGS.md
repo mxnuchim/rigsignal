@@ -9,3 +9,10 @@
 - 2026-12-29 21:04 WAT: Simulated recordings filled the disk to 99%. Scoring now deletes each recording after use.
 - 2026-12-29 21:04 WAT: A detector that falls behind must not use the wall clock to decide a sensor is silent, or its own backlog looks like a plant-wide outage. See Assembler.due.
 - 2026-12-29 21:04 WAT: "Best setting is at the edge of the grid" means the grid is too narrow. Widen before trusting a comparison.
+- 2026-12-29 21:48 WAT: RabbitMQ cost is per message, not per byte. One reading per message capped confirms below 10,000/s here; pack readings instead of adding publishers.
+- 2026-12-29 21:48 WAT: A stack left up by run.py --keep fills the disk at 10,000 readings/s. Always bring it down. Docker returns freed space to macOS only after about 30 s.
+- 2026-12-29 21:48 WAT: One unreadable message on q.detect crashed the detector on every redelivery. live.parse now skips and counts bad lines.
+- 2026-12-29 21:48 WAT: The load generator was OOM-killed at 50x: 250 stations x 60,000-slot buffers. Now 4,000 slots each.
+- 2026-12-29 21:48 WAT: MQTT last wills carry no time. The detector stores the second a station went offline, or alarms are stamped before the outage.
+- 2026-12-29 21:48 WAT: Grafana SQL panels need quotes around $__interval and a datasource timeInterval of 1s.
+- 2026-12-29 21:48 WAT: In scoring, a median delay of 0 s is falsy in Python and was read as "never found". Compare with None.

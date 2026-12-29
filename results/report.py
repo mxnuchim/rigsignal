@@ -52,15 +52,18 @@ def load():
         for level, r in sorted(json.loads(f.read_text()).items(), key=lambda x: int(x[0])):
             for w in [r["windows"]]:
                 short, soak = [x for x in w if x["seconds"] < 120], [x for x in w if x["seconds"] >= 120]
-                for name, g in ((f"{len(short)} x 60 s", short), ("soak", soak)):
+                steady = min(x["stored_per_s"] for x in short) > 0.95 * max(x["stored_per_s"] for x in short)
+                # An average would hide a collapse, so minutes that disagree get a row each.
+                parts = [(f"{len(short)} x 60 s", short)] if steady else [(f"minute {i + 1}", [x]) for i, x in enumerate(short)]
+                for name, g in (*parts, ("soak", soak)):
                     if not g:
                         continue
                     if name == "soak":
                         name = f"{g[0]['seconds']:.0f} s"
                     dl = [x["delay"] for x in g]
                     rows.append([label, f"{level}x", name, f"{mean(x['sent_per_s'] for x in g):,.0f}", f"{mean(x['stored_per_s'] for x in g):,.0f}", *(f"{max(x[p] for x in dl):,} ms" for p in ("p50_ms", "p95_ms", "p99_ms")),
-                                 f"{max(x['storage_queue']['max'] for x in g):,}", f"{max(x['detector_behind_s'] for x in g):.0f} s"])
-    return table(["Setup", "Level", "Measured", "Sent/s", "Stored/s", "p50", "p95", "p99", "Peak storage queue", "Detector behind"], rows)
+                                 f"{max(x['mosquitto_stored_max'] for x in g):,.0f}", f"{max(x['detector_behind_s'] for x in g):.0f} s"])
+    return table(["Setup", "Level", "Measured", "Sent/s", "Stored/s", "p50", "p95", "p99", "Most held in Mosquitto", "Detector behind"], rows)
 
 
 def main():
