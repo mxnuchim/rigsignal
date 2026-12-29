@@ -4,7 +4,7 @@ RigSignal collects simulated sensor data from 5 pump stations (50 pumps), surviv
 
 It is a portfolio project in Go and Python. **All data is simulated.** Every number below was measured on one laptop (Apple M1, 8 GB, Docker limited to 4 GB) and is generated from files in [`results/`](results).
 
-![Pumps dashboard: signals, quality and open alarms](docs/img/pumps.jpg)
+![The Overview screen: 50 pumps, two with something to check](web/src/assets/app-light.png)
 
 ## Results against targets
 
@@ -31,16 +31,42 @@ Needs Docker with 4 GB of memory.
 docker compose up --build
 ```
 
-- Pumps: http://localhost:3000/d/pumps
-- Pipeline: http://localhost:3000/d/pipeline ([screenshot](docs/img/pipeline.jpg))
+- **The app: http://localhost:8080**
+- Engineering dashboards in Grafana: [pumps](http://localhost:3000/d/pumps) and [pipeline](http://localhost:3000/d/pipeline) (screenshots: [pumps](docs/img/pumps.jpg), [pipeline](docs/img/pipeline.jpg))
 
 The first fault starts about 3 minutes in, then about one every 3 minutes. Slow faults are sped up 20 times. The true fault times are in `runs/live/truth.jsonl`.
 
-See and acknowledge alarms:
+**For a demonstration, start with a week of history instead.** This needs an empty database, so run `docker compose down -v` first. That deletes any stored data.
+
+```bash
+make demo
+```
+
+It loads seven simulated days, with alarms raised by the real detector, then carries on live. Acknowledgements in that week are signed "Simulated operator".
+
+Alarms can also be handled from a terminal:
 
 ```bash
 docker compose exec detector python -m rigdetect.alarmctl list
 ```
+
+## The app
+
+| Screen | What it answers |
+|---|---|
+| Overview | Is anything wrong now, and where? |
+| Alarms | What happened, is it the pump or the sensor, and what should I check? Acknowledge and shelve here |
+| Pumps | How has this pump behaved, against its own usual range or against another pump? |
+| Stations | Is each station connected, and how do its pumps compare? |
+| Data health | Can the readings be trusted right now? |
+| How well it works | The measured results, including the missed targets |
+
+- **Grey is normal.** Colour appears only for a problem, always with a symbol and a word.
+- If data stops, the app says so. A page opened during a database outage shows no values, because they could be old.
+- There is no sign-in. The name on an acknowledgement is whatever was typed.
+- The browser never changes an alarm itself. The API queues a command, and the detector acts on it.
+
+**Hosted version.** `npm run build:recorded` in `web/` builds the same app on a saved week with no pipeline behind it. It says it is recorded, and acknowledgements stay in the browser tab. [`web/vercel.json`](web/vercel.json) sets it up for Vercel, with `web` as the root folder.
 
 ## How it works
 
@@ -54,6 +80,9 @@ flowchart LR
   WR -- "bad rows" --> DLQ["Dead-letter queue"]
   PROM["Prometheus"] --> GRAF["Grafana"]
   TS --> GRAF
+  TS --> API["API (Go)"] --> WEB["Web app (React)"]
+  PROM --> API
+  API -- "acknowledge, shelve" --> TS
 ```
 
 **No step says "got it" until the next one has the data.** Ingest acknowledges MQTT only after RabbitMQ confirms, and the writer acknowledges RabbitMQ only after the database commit. A crash causes a repeat, not a gap, and repeats are removed by a unique key.
@@ -171,7 +200,8 @@ Thresholds were tuned on one set of simulated days and scored on others. Every m
 
 | Path | What it is |
 |---|---|
-| `cmd/`, `internal/` | Go: simulator, ingest, writer |
+| `cmd/`, `internal/` | Go: simulator, ingest, writer, API |
+| `web/` | React and TypeScript: the app. Some components adapted from [BoardUI](web/THIRD_PARTY.md) (MIT) |
 | `detector/` | Python: detection, alarms, scoring |
 | `test/` | Failure, live-versus-offline and load tests |
 | `results/` | Raw measurements |
@@ -180,6 +210,8 @@ Thresholds were tuned on one set of simulated days and scored on others. Every m
 | Command | What it does |
 |---|---|
 | `make test` | Unit tests |
+| `make test-web` | Browser and accessibility tests. Needs Chrome and Node 24 |
+| `make demo` | A week of history, then live |
 | `make test-integration` | Failure tests, about 3 minutes |
 | `make score` | Tune and score detection, about 11 minutes |
 | `make load` | Load test, about 20 minutes. Deletes local data |

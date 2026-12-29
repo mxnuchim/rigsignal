@@ -4,5 +4,11 @@
 !go.mod
 !go.sum
 !detector
+!web
 detector/.venv
 **/__pycache__
+web/node_modules
+web/dist
+web/dist-recorded
+web/recorded
+web/test-results

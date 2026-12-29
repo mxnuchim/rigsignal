@@ -98,7 +98,7 @@ services:
     mem_limit: 512m
     restart: "no"
     command: ["simulator", "-broker", "tcp://mosquitto:1883", "-out", "/runs/live",
-              "-seed", "${SEED:-42}", "-stations", "${STATIONS:-5}", "-seconds", "${SECONDS_TO_RUN:-0}",
+              "-seed", "${SEED:-42}", "-stations", "${STATIONS:-5}", "-seconds", "${SECONDS_TO_RUN:-0}", "-skip", "${SKIP:-0}", "-extra-per-kind", "${EXTRA_PER_KIND:-0}",
               "-faults", "${FAULTS:-random}", "-fault-speed", "${FAULT_SPEED:-20}", "-faults-per-kind", "${FAULTS_PER_KIND:-60}"]
     user: "0:0" # writes the truth log and ledger to ./runs on the host
     volumes: ["${RUN_DIR:-./runs}:/runs"]
@@ -117,6 +117,55 @@ services:
     command: ["simulator", "-mode", "file", "-out", "/commission", "-seed", "1000", "-stations", "${STATIONS:-5}",
               "-seconds", "86400", "-every", "${COMMISSION_EVERY:-10}", "-faults", "none"]
     volumes: ["commission:/commission"]
+
+  # Optional: a simulated week for the web app to show. See `make demo`.
+  history-recording:
+    <<: *go
+    profiles: [history]
+    restart: "no"
+    user: "0:0"
+    # Seed 60 was chosen because its week ends with a pump fault and a sensor fault still active.
+    command: ["simulator", "-mode", "file", "-out", "/commission/history", "-seed", "60", "-seconds", "691200",
+              "-faults", "random", "-faults-per-kind", "1", "-fault-speed", "1"]
+    volumes: ["commission:/commission"]
+
+  history:
+    image: rigsignal-detector
+    build: ./detector
+    profiles: [history]
+    restart: "no"
+    mem_limit: 768m
+    user: "0:0" # deletes the recording afterwards
+    command: ["python", "-m", "rigdetect.history"]
+    environment:
+      DATABASE_URL: postgres://rig:rig-dev-only@timescaledb:5432/rigsignal
+    volumes: ["commission:/commission"]
+    depends_on:
+      commission: { condition: service_completed_successfully }
+      history-recording: { condition: service_completed_successfully }
+      writer: { condition: service_healthy } # creates the tables
+
+  # The web app: http://localhost:8080. Reads the database, and adds operator actions to it.
+  api:
+    image: rigsignal-app
+    build: { context: ., target: app }
+    restart: unless-stopped
+    mem_limit: 128m
+    command: ["api"]
+    environment:
+      DATABASE_URL: postgres://rig:rig-dev-only@timescaledb:5432/rigsignal
+      PROMETHEUS_URL: http://prometheus:9090
+      LISTEN_ADDR: ":8080"
+      WEB_DIR: /srv/web
+      RESULTS_DIR: /srv/results
+    volumes: ["./results:/srv/results:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      writer: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      retries: 20
 
   # Has no access to ./runs, where the true fault log is written.
   detector:

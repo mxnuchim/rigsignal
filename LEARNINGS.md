@@ -18,3 +18,9 @@
 - 2026-12-29 21:48 WAT: In scoring, a median delay of 0 s is falsy in Python and was read as "never found". Compare with None.
 - 2026-12-29 22:54 WAT: After packing, a plain SIGKILL rarely caught a message in flight and the control run lost nothing, so its zero proved nothing. The test now freezes RabbitMQ for 2 s first; the control loses 2,637.
 - 2026-12-29 22:54 WAT: Mosquitto's save interval and in-flight window are not the cause of the 50x stall. All four settings drained a 200,000 backlog at 13,000/s or more. Look at the receiver's socket queue first: unread data there means the client is slow, not the broker.
+- 2026-12-30 00:06 WAT: .dockerignore here is an allow-list ("*" then "!cmd"). A new folder must be added there or COPY fails, and `docker compose build -q | tail` hides that failure. Check the image, not the exit.
+- 2026-12-30 00:06 WAT: React Aria's SelectValue copies the chosen item's whole content, icon included. Pass a function and return selectedText.
+- 2026-12-30 00:06 WAT: When a pressed button disappears, focus falls to the body and Escape no longer closes the drawer. Move focus to the result message.
+- 2026-12-30 00:06 WAT: CSS grid without columns lets one long line widen the page. Use grid-cols-1, which is minmax(0, 1fr).
+- 2026-12-30 00:06 WAT: Docker build cache took 1.7 GB in one evening. `docker buildx du --verbose` shows whose it is before pruning.
+- 2026-12-30 00:06 WAT: Go's ServeMux rejects "GET /" next to "/api/". Register the catch-all as "/".

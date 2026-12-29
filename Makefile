@@ -1,4 +1,4 @@
-.PHONY: build up down test test-integration score load report dashboards
+.PHONY: build up demo down test test-web test-integration score load report dashboards recording
 
 build:
 	go build -o bin/ ./cmd/...
@@ -6,12 +6,24 @@ build:
 up:
 	docker compose up --build -d --wait
 
+# The product demo: a simulated week of history, then the same week carries on live.
+# Needs an empty database. Quick extra faults keep the live part interesting.
+demo:
+	docker compose build -q
+	docker compose run --rm history
+	SEED=60 SECONDS_TO_RUN=691200 SKIP=604800 FAULTS_PER_KIND=1 FAULT_SPEED=1 EXTRA_PER_KIND=30 docker compose up -d --wait
+
 down:
 	docker compose down
 
 test: build
 	go vet ./... && go test -race ./...
 	cd detector && uv run pytest -q
+
+# Unit, browser and accessibility tests on the recorded build. With `make demo` running,
+# `npx playwright test --project=live` in web/ also checks the app against the database.
+test-web:
+	cd web && npm ci && npm test && npm run build:recorded && npx playwright test --project=recorded
 
 # Breaks the pipeline in isolated stacks, two at a time. About 3 minutes.
 test-integration:
@@ -32,3 +44,7 @@ report:
 
 dashboards:
 	python3 deploy/grafana/build.py
+
+# Saves the loaded week for the hosted demo. Run after `docker compose run --rm history`, before live data.
+recording:
+	go run ./cmd/record

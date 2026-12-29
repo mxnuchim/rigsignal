@@ -8,3 +8,21 @@ Grafana is the only UI. Decisions are added when dashboards are built.
 - Series colours in fixed order on dark: blue #338ced, orange #e76624, aqua #00a888, yellow #d28e05. Status: good #0aac23, warning #d28e05, bad #eb6263. Status colours always come with a word or symbol.
 - One axis per chart, 2 px lines, no fill, units in every title. Bad-quality readings are left out of signal charts and counted in their own chart.
 - Titles say what the number is in plain words; the description says what normal looks like.
+
+## Web app (2026-12-30 00:06 WAT)
+
+The app in web/ is now the main interface. Grafana stays for engineers.
+
+- **Principle: quiet until something is wrong.** Normal is ink and grey on warm neutrals. Red, amber and blue mean alarm priority and nothing else, always with a shape (triangle, square, circle) and a word. Teal is for actions and the first data series.
+- Tokens live in web/src/styles.css, for light and dark. Never write a raw colour in a component.
+- Type: IBM Plex Sans, bundled. Body 16 px, secondary 15 px, smallest 13 px. Aligned digits with .figures.
+- Shape: 1 px rules, 6 px corners, shadow only on things that float. Related figures share one ruled strip, not separate cards.
+- Motion: 150 to 250 ms, only to explain a change. Charts draw in once. All of it stops for reduced motion.
+- Charts: TimeChart only (uPlot). One axis, 2 px lines, second series dashed, gaps left as gaps, usual range as a tint, alarms as a shaded span. Drag to zoom. A table view exists for every pump.
+- Chart colours pass the palette check in both themes: light #008c7f and #7a5bd0, dark #2fa79c and #9c80e8.
+- Tables become cards below 1280 px. The side menu becomes a bottom bar below 1024 px. Touch targets are 44 px on phones.
+- Filters, periods and open drawers live in the address, so views can be shared.
+- Words: "Pump", "Sensor", "Connection" for causes. No detector jargon on operator screens.
+- "Simulated data" is always visible. The recorded build also shows when it was recorded.
+- Never show a time-to-acknowledge figure: acknowledgements in the loaded week are made up.
+- Rejected: dark navy with neon green and Fira Code (generic), an invented map, gradients, glass.
