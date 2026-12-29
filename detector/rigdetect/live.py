@@ -183,7 +183,8 @@ def main():
         except psycopg.Error as e:
             log.warning("database not ready: %s", str(e).strip())
             time.sleep(2)
-    asm, offline = Assembler(stations, per), set()
+    asm = Assembler(stations, per)
+    offline = {}  # station -> second its link was reported down
     heard = time.monotonic()
     tag = 0
 
@@ -193,7 +194,10 @@ def main():
         r = orjson.loads(body)
         if method.routing_key == "status":
             s = int(r["st"][1:]) - 1
-            (offline.discard if r["online"] else offline.add)(s)
+            if r["online"]:
+                offline.pop(s, None)
+            elif 0 <= s < stations:
+                offline[s] = r["ts"] // 1000
             return
         READINGS.inc()
         if not asm.add(r):
@@ -216,7 +220,7 @@ def main():
                 while (row := asm.due(time.time(), time.monotonic() - heard)) is not None:
                     second, x = row
                     began = time.perf_counter()
-                    events = det.step(second, x, frozenset(offline))
+                    events = det.step(second, x, frozenset(s for s, since in offline.items() if since <= second))
                     STEP.observe(time.perf_counter() - began)
                     TICKS.inc()
                     BEHIND.set(time.time() - second)

@@ -5,7 +5,7 @@
   {
    "id": 1,
    "type": "stat",
-   "title": "Readings stored per second",
+   "title": "Stored per second",
    "description": "New rows committed to TimescaleDB.",
    "datasource": {
     "type": "prometheus",
@@ -61,7 +61,7 @@
   {
    "id": 2,
    "type": "stat",
-   "title": "Delay, 95th percentile",
+   "title": "Delay (95%)",
    "description": "Gateway publish to database commit. Target: under 2 s.",
    "datasource": {
     "type": "prometheus",
@@ -125,7 +125,7 @@
   {
    "id": 3,
    "type": "stat",
-   "title": "Waiting to be stored",
+   "title": "Storage queue",
    "description": "Messages in the storage queue. Should stay near zero.",
    "datasource": {
     "type": "prometheus",
@@ -249,7 +249,7 @@
   {
    "id": 5,
    "type": "stat",
-   "title": "Dropped by MQTT broker",
+   "title": "MQTT drops",
    "description": "Any number above zero means readings were lost.",
    "datasource": {
     "type": "prometheus",

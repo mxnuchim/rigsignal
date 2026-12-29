@@ -9,12 +9,12 @@ Replace `S03` with your station in every command. Run them from the project fold
 ## 1. One station, or all of them?
 
 ```bash
-curl -s localhost:2111/metrics | grep -E '^station_(online|last_reading)'
+curl -s localhost:2111/metrics | awk -v now=$(date +%s) '/^station_online/ {print} /^station_last/ {print $1, int(now-$2) " s ago"}'
 ```
 
 | You see | Go to |
 |---|---|
-| Only `S03` is `0`, or only its last reading is old | Step 2 |
+| `S03` alone is `0`, or its last reading alone is over 60 s old | Step 2 |
 | Every station is old, or this command fails | Step 4: the fault is ours, not the station's |
 
 ## 2. Is the station's link down?

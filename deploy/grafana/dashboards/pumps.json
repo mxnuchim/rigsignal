@@ -20,7 +20,7 @@
    "targets": [
     {
      "refId": "A",
-     "rawSql": "SELECT priority AS \"Priority\", station AS \"Station\", coalesce(pump, 'all') AS \"Pump\", message AS \"What is wrong\",\n CASE WHEN shelved_until IS NOT NULL THEN 'shelved' WHEN state = 'returned' THEN 'cleared, not acknowledged' ELSE state END AS \"State\", raised_at AS \"Raised\"\n FROM alarms WHERE state <> 'normal' ORDER BY (state = 'returned'), array_position(ARRAY['high','medium','low'], priority), raised_at DESC LIMIT 100",
+     "rawSql": "SELECT priority AS \"Priority\", station AS \"Station\", coalesce(pump, 'all') AS \"Pump\", message AS \"What is wrong\",\n CASE WHEN shelved_until IS NOT NULL THEN 'shelved' WHEN state = 'returned' THEN 'cleared, not seen' ELSE state END AS \"State\", raised_at AS \"Raised\"\n FROM alarms WHERE state <> 'normal' ORDER BY (state = 'returned'), array_position(ARRAY['high','medium','low'], priority), raised_at DESC LIMIT 100",
      "rawQuery": true,
      "format": "table",
      "datasource": {
@@ -99,7 +99,31 @@
       "properties": [
        {
         "id": "custom.width",
-        "value": 420
+        "value": 370
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "State"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 150
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Raised"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dateTimeFromNow"
        }
       ]
      },
@@ -135,7 +159,7 @@
    "id": 14,
    "type": "state-timeline",
    "title": "Station links",
-   "description": "From MQTT birth and last-will messages.",
+   "description": "Green: online. Red: link down. From MQTT birth and last-will messages.",
    "datasource": {
     "type": "prometheus",
     "uid": "prom"
@@ -199,9 +223,7 @@
     "showValue": "never",
     "mergeValues": true,
     "legend": {
-     "showLegend": true,
-     "displayMode": "list",
-     "placement": "bottom"
+     "showLegend": false
     }
    }
   },
@@ -223,7 +245,7 @@
    "targets": [
     {
      "refId": "A",
-     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"pressure\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'pressure' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawSql": "SELECT time_bucket('$__interval', r.ts) AS time, avg(r.value) AS \"pressure\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'pressure' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
      "rawQuery": true,
      "format": "time_series",
      "datasource": {
@@ -288,7 +310,7 @@
    "targets": [
     {
      "refId": "A",
-     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"flow\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'flow' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawSql": "SELECT time_bucket('$__interval', r.ts) AS time, avg(r.value) AS \"flow\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'flow' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
      "rawQuery": true,
      "format": "time_series",
      "datasource": {
@@ -353,7 +375,7 @@
    "targets": [
     {
      "refId": "A",
-     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"temperature\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'temperature' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawSql": "SELECT time_bucket('$__interval', r.ts) AS time, avg(r.value) AS \"temperature\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'temperature' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
      "rawQuery": true,
      "format": "time_series",
      "datasource": {
@@ -418,7 +440,7 @@
    "targets": [
     {
      "refId": "A",
-     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"vibration\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'vibration' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawSql": "SELECT time_bucket('$__interval', r.ts) AS time, avg(r.value) AS \"vibration\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'vibration' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
      "rawQuery": true,
      "format": "time_series",
      "datasource": {

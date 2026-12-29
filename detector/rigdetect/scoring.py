@@ -39,7 +39,7 @@ TRUTH_CLASS = {"stuck": "sensor", "sensor_spike": "sensor", "sensor_drift": "sen
 def simulate(name, seed, days, faults):
     out = RUNS / name
     if not (out / "data.bin").exists():
-        subprocess.run([ROOT / "bin" / "simulator", "-mode", "file", "-seed", str(seed), "-seconds", str(days * DAY),
+        subprocess.run([ROOT / "bin" / "simulator", "-mode", "file", "-seed", str(seed), "-seconds", str(int(days * DAY)),
                         "-faults", "random" if faults else "none", "-faults-per-kind", "6", "-out", out], check=True, capture_output=True)
     return out
 
@@ -87,10 +87,11 @@ def replay(args):
                     live[id(e.alarm)].update(final=e.alarm.cond.verdict, priority=e.alarm.cond.priority)
     for a in alarms:
         del a["ref"]  # was held so that id() stays unique
+    pump_days = len(data) / DAY * PUMPS
     del data
     (path / "data.bin").unlink()  # a recording is up to 200 MB and takes seconds to make again
     truth = [json.loads(l) for l in open(Path(path) / "truth.jsonl")]
-    return Path(path).name, len(data) / DAY * PUMPS, truth, alarms
+    return path.name, pump_days, truth, alarms
 
 
 def related(f, a):
@@ -155,7 +156,8 @@ JUDGED = ("sensor_drift", "bearing_wear", "impeller_wear", "blockage", "sensor_s
 def merit(s):
     """Mean detection over the faults the methods differ on, then speed."""
     r = np.mean([s["kinds"][k]["rate"] for k in JUDGED])
-    d = np.mean([s["kinds"][k]["median_delay_s"] or DAY for k in JUDGED])
+    delay = [s["kinds"][k]["median_delay_s"] for k in JUDGED]
+    d = np.mean([DAY if x is None else x for x in delay])
     return round(float(r), 4), -float(d)
 
 
@@ -176,8 +178,8 @@ def main():
     baseline()
     with ProcessPoolExecutor(a.workers) as pool:
         def play(seeds, settings, tag, days, quiet_days):
-            jobs = [(f"{tag}-quiet-{s}", s + 500, quiet_days, False) for s in seeds] + [(f"{tag}-faults-{s}", s, days, True) for s in seeds]
-            return list(pool.map(replay, [(j, settings) for j in jobs]))
+            jobs = [(f"{tag}-quiet-{s}-{i}", s * 100 + i, 1, False) for s in seeds for i in range(quiet_days)] + [(f"{tag}-faults-{s}", s, days, True) for s in seeds]
+            return list(pool.map(replay, [(j, settings) for j in sorted(jobs, key=lambda j: -j[2])]))
 
         c = candidates()
         flat = [s for m in c for s in c[m]]

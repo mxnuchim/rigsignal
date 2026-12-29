@@ -1,0 +1,9 @@
+{
+ "rules": true,
+ "ewma": true,
+ "cusum": false,
+ "ewma_weight": 0.3,
+ "ewma_limit": 5.5,
+ "limit_margin": 0.5,
+ "jump_sigmas": 7
+}

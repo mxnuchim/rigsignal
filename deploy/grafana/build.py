@@ -50,11 +50,11 @@ def board(uid, title, panels, variables=(), refresh="5s", span="now-15m"):
 
 q = lambda p, s="pipeline_delay_seconds": f"histogram_quantile({p}, sum by (le) (rate({s}_bucket[1m])))"
 board("pipeline", "RigSignal: pipeline", [
-    panel("stat", "Readings stored per second", "New rows committed to TimescaleDB.", 0, 0, 4, 4, [("a", "rate(writer_rows_committed_total[30s])")], "none"),
-    panel("stat", "Delay, 95th percentile", "Gateway publish to database commit. Target: under 2 s.", 4, 0, 4, 4, [("a", q(0.95))], "s", steps=limits((1, WARN), (2, BAD))),
-    panel("stat", "Waiting to be stored", "Messages in the storage queue. Should stay near zero.", 8, 0, 4, 4, [("a", 'rabbitmq_queue_messages{queue="q.storage"}')], steps=limits((10000, WARN), (100000, BAD))),
+    panel("stat", "Stored per second", "New rows committed to TimescaleDB.", 0, 0, 4, 4, [("a", "rate(writer_rows_committed_total[30s])")], "none"),
+    panel("stat", "Delay (95%)", "Gateway publish to database commit. Target: under 2 s.", 4, 0, 4, 4, [("a", q(0.95))], "s", steps=limits((1, WARN), (2, BAD))),
+    panel("stat", "Storage queue", "Messages in the storage queue. Should stay near zero.", 8, 0, 4, 4, [("a", 'rabbitmq_queue_messages{queue="q.storage"}')], steps=limits((10000, WARN), (100000, BAD))),
     panel("stat", "Dead letters", "Messages set aside for a person to inspect.", 12, 0, 4, 4, [("a", 'rabbitmq_queue_messages{queue="q.dead"}')], steps=limits((1, BAD))),
-    panel("stat", "Dropped by MQTT broker", "Any number above zero means readings were lost.", 16, 0, 4, 4, [("a", 'mosquitto_sys{name="dropped"}')], steps=limits((1, BAD))),
+    panel("stat", "MQTT drops", "Any number above zero means readings were lost.", 16, 0, 4, 4, [("a", 'mosquitto_sys{name="dropped"}')], steps=limits((1, BAD))),
     panel("stat", "Services down", "Services Prometheus cannot reach.", 20, 0, 4, 4, [("a", 'count(up{job!="simulator"} == 0) or vector(0)')], steps=limits((1, BAD))),
     panel("timeseries", "Readings per second at each stage", "The lines should sit on top of each other. A gap shows where data is held up.", 0, 4, 12, 8,
           [("Sent by stations", "rate(sim_readings_sent_total[30s])"), ("Confirmed by RabbitMQ", "rate(ingest_confirmed_total[30s])"), ("Stored", "rate(writer_rows_committed_total[30s])")], "none", colors=(BLUE, ORANGE, AQUA), soft_min=0),
@@ -69,18 +69,20 @@ board("pipeline", "RigSignal: pipeline", [
 ])
 
 var = lambda name, label, sql: {"name": name, "label": label, "type": "query", "datasource": SQL, "query": sql, "definition": sql, "refresh": 1, "sort": 1}
-sig = lambda s: [("value", f"SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"{s}\" FROM readings r JOIN sensors s ON s.id = r.sensor_id"
+sig = lambda s: [("value", f"SELECT time_bucket('$__interval', r.ts) AS time, avg(r.value) AS \"{s}\" FROM readings r JOIN sensors s ON s.id = r.sensor_id"
                   f" WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = '{s}' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1")]
 prio = {"id": "mappings", "value": [{"type": "value", "options": {"high": {"text": "▲ High", "color": BAD, "index": 0}, "medium": {"text": "● Medium", "color": WARN, "index": 1}, "low": {"text": "▽ Low", "color": BLUE, "index": 2}}}]}
 alarms = panel("table", "Open alarms", "Highest priority first. Low priority is the maintenance list.", 0, 0, 16, 9, [("a", """SELECT priority AS "Priority", station AS "Station", coalesce(pump, 'all') AS "Pump", message AS "What is wrong",
- CASE WHEN shelved_until IS NOT NULL THEN 'shelved' WHEN state = 'returned' THEN 'cleared, not acknowledged' ELSE state END AS "State", raised_at AS "Raised"
+ CASE WHEN shelved_until IS NOT NULL THEN 'shelved' WHEN state = 'returned' THEN 'cleared, not seen' ELSE state END AS "State", raised_at AS "Raised"
  FROM alarms WHERE state <> 'normal' ORDER BY (state = 'returned'), array_position(ARRAY['high','medium','low'], priority), raised_at DESC LIMIT 100""")], ds=SQL)
 alarms["fieldConfig"]["overrides"] = [{"matcher": {"id": "byName", "options": "Priority"}, "properties": [prio, {"id": "custom.cellOptions", "value": {"type": "color-text"}}, {"id": "custom.width", "value": 110}]},
-                                      {"matcher": {"id": "byName", "options": "What is wrong"}, "properties": [{"id": "custom.width", "value": 420}]},
+                                      {"matcher": {"id": "byName", "options": "What is wrong"}, "properties": [{"id": "custom.width", "value": 370}]},
+                                      {"matcher": {"id": "byName", "options": "State"}, "properties": [{"id": "custom.width", "value": 150}]},
+                                      {"matcher": {"id": "byName", "options": "Raised"}, "properties": [{"id": "unit", "value": "dateTimeFromNow"}]},
                                       {"matcher": {"id": "byName", "options": "Station"}, "properties": [{"id": "custom.width", "value": 80}]},
                                       {"matcher": {"id": "byName", "options": "Pump"}, "properties": [{"id": "custom.width", "value": 70}]}]
-links = panel("state-timeline", "Station links", "From MQTT birth and last-will messages.", 16, 0, 8, 9, [("{{station}}", "station_online")], steps=[{"color": BAD, "value": None}, {"color": GOOD, "value": 1}])
-links["options"] = {"showValue": "never", "mergeValues": True, "legend": {"showLegend": True, "displayMode": "list", "placement": "bottom"}}
+links = panel("state-timeline", "Station links", "Green: online. Red: link down. From MQTT birth and last-will messages.", 16, 0, 8, 9, [("{{station}}", "station_online")], steps=[{"color": BAD, "value": None}, {"color": GOOD, "value": 1}])
+links["options"] = {"showValue": "never", "mergeValues": True, "legend": {"showLegend": False}}
 links["fieldConfig"]["defaults"]["mappings"] = [{"type": "value", "options": {"0": {"text": "Link down", "color": BAD}, "1": {"text": "Online", "color": GOOD}}}]
 quality = panel("timeseries", "Readings marked bad, per minute: $station $pump", "Impossible or empty values. They are stored but left out of the charts above.", 0, 25, 12, 7,
                 [("a", """SELECT time_bucket('1 minute', r.ts) AS time, count(*) FILTER (WHERE r.quality = 2) AS "Bad readings" FROM readings r JOIN sensors s ON s.id = r.sensor_id

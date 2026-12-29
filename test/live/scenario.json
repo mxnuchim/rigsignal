@@ -1,0 +1,9 @@
+[
+ {"kind": "stuck",        "class": "sensor",     "station": 0, "pump": 1,  "signal": 0,  "start": 30, "end": 150, "ramp_end": 0, "magnitude": 0},
+ {"kind": "sensor_spike", "class": "sensor",     "station": 0, "pump": 4,  "signal": 1,  "start": 45, "end": 48,  "ramp_end": 0, "magnitude": -999, "impossible": true},
+ {"kind": "sensor_spike", "class": "sensor",     "station": 1, "pump": 13, "signal": 2,  "start": 50, "end": 52,  "ramp_end": 0, "magnitude": 25},
+ {"kind": "lost_station", "class": "connection", "station": 2, "pump": -1, "signal": -1, "start": 60, "end": 120, "ramp_end": 0, "magnitude": 0},
+ {"kind": "blockage",     "class": "equipment",  "station": 3, "pump": 35, "signal": -1, "start": 70, "end": 170, "ramp_end": 0, "magnitude": 0.45},
+ {"kind": "lost_sensor",  "class": "connection", "station": 4, "pump": 42, "signal": 3,  "start": 40, "end": 110, "ramp_end": 0, "magnitude": 0},
+ {"kind": "bearing_wear", "class": "equipment",  "station": 4, "pump": 47, "signal": -1, "start": 20, "end": 230, "ramp_end": 100, "magnitude": 2}
+]

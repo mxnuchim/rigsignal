@@ -92,7 +92,7 @@ def conditions(ev, per_station, offline=frozenset()):
             out[f"{st}/{pu}/{SIGNALS[g]}"] = Condition(s, p, verdict, LOW, frozenset([g]), f"{SIGNALS[g].capitalize()} sensor: {why}", off_delay=off)
         odd = frozenset(np.flatnonzero(ev.abnormal[p]).tolist())
         if len(odd) >= 2:
-            c = ("equipment", HIGH, "Pump fault: " + " and ".join(SIGNALS[g] for g in sorted(odd)) + " abnormal together")
+            c = ("equipment", HIGH, "Pump fault: " + ", ".join(SIGNALS[g] for g in sorted(odd)) + " abnormal together")
         elif odd == {VIBRATION}:
             c = ("undetermined", MEDIUM, "Vibration abnormal alone: early wear or a bad sensor. Inspect")
         elif odd:

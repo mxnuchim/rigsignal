@@ -7,4 +7,4 @@ datasources:
     url: timescaledb:5432
     user: rig
     secureJsonData: { password: rig-dev-only }
-    jsonData: { database: rigsignal, sslmode: disable, postgresVersion: 1700, timescaledb: true }
+    jsonData: { database: rigsignal, sslmode: disable, postgresVersion: 1700, timescaledb: true, timeInterval: 1s }

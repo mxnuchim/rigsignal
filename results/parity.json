@@ -1,0 +1,40 @@
+{
+ "both": [
+  [
+   "S01/P02/pressure",
+   "sensor"
+  ],
+  [
+   "S01/P05/flow",
+   "sensor"
+  ],
+  [
+   "S02/P04/temperature",
+   "sensor"
+  ],
+  [
+   "S03#link",
+   "connection"
+  ],
+  [
+   "S04/P06",
+   "equipment"
+  ],
+  [
+   "S05/P03/vibration",
+   "connection"
+  ]
+ ],
+ "only_offline": [
+  [
+   "S05/P08",
+   "equipment"
+  ]
+ ],
+ "only_live": [
+  [
+   "S05/P08",
+   "undetermined"
+  ]
+ ]
+}

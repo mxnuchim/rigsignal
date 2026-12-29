@@ -8,3 +8,4 @@
 - 2026-12-29 20:49 WAT: User queued the next phase: product UI overhaul (landing page + web app). Plan it for approval AFTER load test, runbook and README. ui-ux-pro-max skill was already installed; 21st MCP added at user scope.
 - 2026-12-29 21:04 WAT: First scoring attempt missed the false-alarm budget for rules and combined (0.038 on held-out seeds). Fixed a level-reset bug after outages, widened the grid, tripled fault-free tuning days, moved to fresh held-out seeds 4001-4005. Kept the first result in results/detection-first-attempt.json.
 - 2026-12-29 21:04 WAT: Written, not yet run: live detector, alarmctl, Prometheus rules, Grafana dashboards, load test, runbook, report generator.
+- 2026-12-29 21:08 WAT: UI phase research: BoardUI free components are MIT source copies (React 19, Tailwind 4, React Aria); charts, data tables and dashboard blocks are paid Pro. 21st MCP needs the user to sign in via /mcp.
