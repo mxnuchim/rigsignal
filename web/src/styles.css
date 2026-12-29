@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+
+/* Colour is saved for problems. Everything normal is ink on a warm neutral. */
+:root {
+  color-scheme: light;
+  --page: #f6f5f1;
+  --surface: #ffffff;
+  --sunken: #edebe4;
+  --rule: #dcd9cf;
+  --rule-strong: #8b9492;
+  --ink: #14201f;
+  --mute: #54605e;
+  --accent: #0b5f5a;
+  --accent-hover: #084a46;
+  --on-accent: #ffffff;
+  --high: #b3261e;
+  --high-tint: #fbe9e7;
+  --medium: #8f5200;
+  --medium-tint: #fbf0dc;
+  --low: #2b5f9e;
+  --low-tint: #e8f0fa;
+  --good: #3f6b4f;
+  --series-1: #008c7f;
+  --series-2: #7a5bd0;
+  --band: #008c7f1a;
+  --float: 0 1px 2px #14201f14, 0 12px 32px #14201f24;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1213;
+  --surface: #161b1c;
+  --sunken: #20272a;
+  --rule: #2c3537;
+  --rule-strong: #6f7a78;
+  --ink: #eef1ef;
+  --mute: #a3adab;
+  --accent: #5fc2b8;
+  --accent-hover: #86d5cd;
+  --on-accent: #0e1213;
+  --high: #ff8a80;
+  --high-tint: #3a1d1b;
+  --medium: #f0b14a;
+  --medium-tint: #35280f;
+  --low: #8fbcf5;
+  --low-tint: #1a2a3f;
+  --good: #8cc4a0;
+  --series-1: #2fa79c;
+  --series-2: #9c80e8;
+  --band: #2fa79c24;
+  --float: 0 1px 2px #0006, 0 16px 40px #0009;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-high: var(--high);
+  --color-high-tint: var(--high-tint);
+  --color-medium: var(--medium);
+  --color-medium-tint: var(--medium-tint);
+  --color-low: var(--low);
+  --color-low-tint: var(--low-tint);
+  --color-good: var(--good);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --shadow-*: initial;
+  --shadow-float: var(--float);
+  /* Nothing is smaller than 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.2;
+  --ease-settle: cubic-bezier(0.2, 0, 0, 1);
+  --animate-enter: enter 200ms var(--ease-settle);
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@layer base {
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  table, .figures { font-variant-numeric: tabular-nums; }
+  button, [role="button"], select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  input { text-overflow: ellipsis; }
+  input::placeholder { text-overflow: ellipsis; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+.reveal { transition: opacity 400ms var(--ease-settle), transform 400ms var(--ease-settle); }
+.reveal[data-hidden="true"] { opacity: 0; transform: translateY(16px); }
+.wipe { animation: wipe 600ms var(--ease-settle); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .reveal[data-hidden="true"] { opacity: 1; transform: none; }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
