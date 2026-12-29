@@ -66,7 +66,7 @@ def load():
     return table(["Setup", "Level", "Measured", "Sent/s", "Stored/s", "p50", "p95", "p99", "Most held in Mosquitto", "Detector behind"], rows)
 
 
-def targets():
+def goals():
     """Pass or miss is worked out here, from the shipped setup, using the worst measurement."""
     d, loads = read("detection.json"), read("load-packed.json")
     h = d["held_out"][d["winner"]]
@@ -87,7 +87,28 @@ def targets():
         ("Find 90% of slow drifts", f"{rate('sensor_drift', 'bearing_wear', 'impeller_wear'):.0%}", rate("sensor_drift", "bearing_wear", "impeller_wear") >= 0.9),
         ("One alarm for a lost station", "1 alarm for 40 silent sensors", sum(e["event"] == "raised" and e["alarm"].startswith("S03") for e in read("parity.json")) == 1),
     ]
-    return table(["Target, set before measuring", "Measured", ""], [(a, b, "Met" if ok else "**Missed**") for a, b, ok in rows])
+    return rows
+
+
+def summary():
+    """The same results for the web app, which shows them as they are."""
+    d = read("detection.json")
+    h, top = d["held_out"][d["winner"]], read("load-packed.json")
+    runs = [("graceful", "RabbitMQ restarted normally", True), ("killed", "RabbitMQ frozen, then killed", True), ("database", "Database killed", True), ("control", "Same kill, protection switched off", False)]
+    return {
+        "targets": [{"target": a, "measured": b, "met": ok} for a, b, ok in goals()],
+        "detection": {"falsePerPumpDay": h["false_per_pump_day"], "falseAlarms": h["false_quiet"], "quietPumpDays": round(h["quiet_pump_days"]),
+                      "faults": sum(k["n"] for k in h["kinds"].values()), "found": sum(k["found"] for k in h["kinds"].values()),
+                      "kinds": [{"kind": KIND[k], "found": v["found"], "n": v["n"], "medianDelayS": v["median_delay_s"]} for k, v in h["kinds"].items()],
+                      "methods": [{"method": METHOD[m], "found": sum(k["found"] for k in v["kinds"].values()), "n": sum(k["n"] for k in v["kinds"].values()), "falsePerPumpDay": v["false_per_pump_day"]} for m, v in d["held_out"].items()]},
+        "loss": [{"name": t, "protected": p, **{k: r[k] for k in ("sent", "stored", "lost")}, "outageS": round(r["outage_seconds"])} for n, t, p in runs for r in [read(f"loss-{n}.json")]],
+        "load": [{"level": int(l), "sentPerS": round(mean(w["sent_per_s"] for w in r["windows"])), "storedPerS": round(min(w["stored_per_s"] for w in r["windows"])),
+                  "p50Ms": max(w["delay"]["p50_ms"] for w in r["windows"]), "p95Ms": max(w["delay"]["p95_ms"] for w in r["windows"])} for l, r in sorted(top.items(), key=lambda x: int(x[0]))],
+    }
+
+
+def targets():
+    return table(["Target, set before measuring", "Measured", ""], [(a, b, "Met" if ok else "**Missed**") for a, b, ok in goals()])
 
 
 def main():
@@ -96,6 +117,7 @@ def main():
         text, n = re.subn(rf"(<!-- {name} -->\n).*?(<!-- /{name} -->)", lambda m: m[1] + fn() + "\n" + m[2], text, flags=re.S)
         assert n == 1, f"marker {name} missing"
     README.write_text(text)
+    (HERE / "summary.json").write_text(json.dumps(summary(), indent=1) + "\n")
 
 
 if __name__ == "__main__":

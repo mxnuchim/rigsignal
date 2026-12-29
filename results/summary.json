@@ -1,0 +1,184 @@
+{
+ "targets": [
+  {
+   "target": "10,000 readings/s for 5 minutes",
+   "measured": "7,337/s over 5 minutes. Held 9,960/s or more in 3 separate minutes",
+   "met": false
+  },
+  {
+   "target": "95% of readings stored within 2 s",
+   "measured": "8 of 9 one-minute measurements. Worst: 2.2 s",
+   "met": false
+  },
+  {
+   "target": "99% of readings stored within 5 s",
+   "measured": "Worst minute: 3.0 s",
+   "met": true
+  },
+  {
+   "target": "Nothing lost when RabbitMQ restarts",
+   "measured": "0 lost, in a normal restart and a kill",
+   "met": true
+  },
+  {
+   "target": "At most 0.02 false alarms per pump per day",
+   "measured": "0.0027",
+   "met": true
+  },
+  {
+   "target": "Find 95% of spikes, stuck and lost sensors",
+   "measured": "100%",
+   "met": true
+  },
+  {
+   "target": "Find 90% of slow drifts",
+   "measured": "100%",
+   "met": true
+  },
+  {
+   "target": "One alarm for a lost station",
+   "measured": "1 alarm for 40 silent sensors",
+   "met": true
+  }
+ ],
+ "detection": {
+  "falsePerPumpDay": 0.0027,
+  "falseAlarms": 2,
+  "quietPumpDays": 750,
+  "faults": 480,
+  "found": 480,
+  "kinds": [
+   {
+    "kind": "Bearing wear",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 2044.5
+   },
+   {
+    "kind": "Blockage",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 15.0
+   },
+   {
+    "kind": "Impeller wear",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 2633.5
+   },
+   {
+    "kind": "Lost sensor",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 14.0
+   },
+   {
+    "kind": "Lost station",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 14.0
+   },
+   {
+    "kind": "Sensor drift",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 3805.5
+   },
+   {
+    "kind": "Sensor spike",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 1.0
+   },
+   {
+    "kind": "Stuck sensor",
+    "found": 60,
+    "n": 60,
+    "medianDelayS": 60.0
+   }
+  ],
+  "methods": [
+   {
+    "method": "Rules",
+    "found": 477,
+    "n": 480,
+    "falsePerPumpDay": 0.0
+   },
+   {
+    "method": "EWMA",
+    "found": 447,
+    "n": 480,
+    "falsePerPumpDay": 0.0027
+   },
+   {
+    "method": "CUSUM",
+    "found": 444,
+    "n": 480,
+    "falsePerPumpDay": 0.0
+   },
+   {
+    "method": "Combined",
+    "found": 480,
+    "n": 480,
+    "falsePerPumpDay": 0.0027
+   }
+  ]
+ },
+ "loss": [
+  {
+   "name": "RabbitMQ restarted normally",
+   "protected": true,
+   "sent": 89967,
+   "stored": 89967,
+   "lost": 0,
+   "outageS": 14
+  },
+  {
+   "name": "RabbitMQ frozen, then killed",
+   "protected": true,
+   "sent": 89967,
+   "stored": 89967,
+   "lost": 0,
+   "outageS": 23
+  },
+  {
+   "name": "Database killed",
+   "protected": true,
+   "sent": 89967,
+   "stored": 89967,
+   "lost": 0,
+   "outageS": 12
+  },
+  {
+   "name": "Same kill, protection switched off",
+   "protected": false,
+   "sent": 89967,
+   "stored": 87330,
+   "lost": 2637,
+   "outageS": 23
+  }
+ ],
+ "load": [
+  {
+   "level": 1,
+   "sentPerS": 200,
+   "storedPerS": 200,
+   "p50Ms": 124,
+   "p95Ms": 131
+  },
+  {
+   "level": 10,
+   "sentPerS": 1999,
+   "storedPerS": 2001,
+   "p50Ms": 84,
+   "p95Ms": 135
+  },
+  {
+   "level": 50,
+   "sentPerS": 9995,
+   "storedPerS": 9960,
+   "p50Ms": 461,
+   "p95Ms": 2191
+  }
+ ]
+}
