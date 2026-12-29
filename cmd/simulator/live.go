@@ -330,6 +330,9 @@ func (g *gateway) tick(vals [][sim.NumSignals]float64, atMS int64, plant *sim.Pl
 			if dup {
 				d := m
 				d.dup = true
+				if delay%2 == 0 { // half arrive at once, half after a pause
+					d.due += 1500 + delay%3000
+				}
 				batch = append(batch, d)
 			}
 		}

@@ -1,0 +1,112 @@
+# Start everything:  docker compose up --build
+# Passwords here are for local development only. All ports are local to this machine.
+name: rigsignal
+
+x-go: &go
+  image: rigsignal-go
+  build: .
+  restart: unless-stopped
+  mem_limit: 256m
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4 # 2.1.4
+    volumes:
+      - ./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto:/mosquitto/data
+    ports: ["127.0.0.1:1883:1883"]
+    restart: unless-stopped
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/broker/uptime", "-C", "1", "-W", "5"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management@sha256:bd8ae0ca680050c08d3497cbb1a95b486257d3c1266baf0f67cbbf42c3742f14 # 4.4.2
+    hostname: rabbitmq # queue data is stored under this name
+    environment:
+      RABBITMQ_DEFAULT_USER: rig
+      RABBITMQ_DEFAULT_PASS: rig-dev-only
+    volumes:
+      - ./deploy/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-rigsignal.conf:ro
+      - rabbitmq:/var/lib/rabbitmq
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672", "127.0.0.1:15692:15692"]
+    restart: unless-stopped
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg17@sha256:5e9d87b4a007faff6d15c1c9cef8dfecdb7a178a5dcc5cc01aac942504c97764 # TimescaleDB 2.32.3, PostgreSQL 17.12
+    environment:
+      POSTGRES_USER: rig
+      POSTGRES_PASSWORD: rig-dev-only
+      POSTGRES_DB: rigsignal
+      TS_TUNE_MEMORY: 768MB
+      TS_TUNE_NUM_CPUS: "4"
+      TIMESCALEDB_TELEMETRY: "off"
+    command: ["postgres", "-c", "max_wal_size=2GB", "-c", "checkpoint_timeout=10min"]
+    shm_size: 256m
+    volumes: ["timescaledb:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:55432:5432"]
+    restart: unless-stopped
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rig -d rigsignal -h 127.0.0.1"]
+      interval: 5s
+      retries: 20
+
+  writer:
+    <<: *go
+    command: ["writer"]
+    environment:
+      AMQP_URL: amqp://rig:rig-dev-only@rabbitmq:5672/
+      DATABASE_URL: postgres://rig:rig-dev-only@timescaledb:5432/rigsignal
+      BATCH_ROWS: ${BATCH_ROWS:-1000}
+    ports: ["127.0.0.1:2112:2112"]
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+      timescaledb: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2112/healthz"]
+      interval: 5s
+      retries: 20
+
+  ingest:
+    <<: *go
+    command: ["ingest"]
+    environment:
+      AMQP_URL: amqp://rig:rig-dev-only@rabbitmq:5672/
+      MQTT_URL: tcp://mosquitto:1883
+      INGEST_UNSAFE: ${INGEST_UNSAFE:-false}
+    ports: ["127.0.0.1:2111:2111"]
+    depends_on:
+      mosquitto: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2111/healthz"]
+      interval: 5s
+      retries: 20
+
+  simulator:
+    <<: *go
+    restart: "no"
+    command: ["simulator", "-broker", "tcp://mosquitto:1883", "-out", "/runs/live",
+              "-seed", "${SEED:-42}", "-stations", "${STATIONS:-5}", "-seconds", "${SECONDS_TO_RUN:-0}",
+              "-faults", "${FAULTS:-random}", "-fault-speed", "${FAULT_SPEED:-20}", "-faults-per-kind", "${FAULTS_PER_KIND:-24}"]
+    user: "0:0" # writes the truth log and ledger to ./runs on the host
+    volumes: ["${RUN_DIR:-./runs}:/runs"]
+    ports: ["127.0.0.1:2110:2110"]
+    stop_grace_period: 90s
+    depends_on:
+      ingest: { condition: service_healthy }
+      writer: { condition: service_healthy }
+
+volumes:
+  mosquitto:
+  rabbitmq:
+  timescaledb:

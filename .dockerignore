@@ -1,0 +1,8 @@
+*
+!cmd
+!internal
+!go.mod
+!go.sum
+!detector
+detector/.venv
+**/__pycache__

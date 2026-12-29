@@ -1,0 +1,15 @@
+{
+  "scenario": "database",
+  "readings_per_second": 2000,
+  "sent": 89967,
+  "stored": 89967,
+  "lost": 0,
+  "never_accepted_by_mqtt_broker": 0,
+  "stored_but_never_sent": 0,
+  "duplicates_sent": 417,
+  "republished_after_failure": 0,
+  "repeats_removed_by_database": 216,
+  "repeats_removed_by_ingest": 202,
+  "dead_lettered": 3,
+  "outage_seconds": 11.948085917
+}

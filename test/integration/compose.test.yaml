@@ -1,0 +1,8 @@
+# No host ports, so several test stacks can run side by side.
+services:
+  mosquitto: { ports: !reset [] }
+  rabbitmq: { ports: !reset [] }
+  timescaledb: { ports: !reset [] }
+  writer: { ports: !reset [] }
+  ingest: { ports: !reset [] }
+  simulator: { ports: !reset [] }
