@@ -41,6 +41,7 @@ type packed struct {
 
 func main() {
 	out := flag.String("out", "web/recorded/recording", "folder to write")
+	keep := flag.Duration("keep", 10*time.Minute, "with -pipeline: how much recent history to save")
 	live := flag.String("pipeline", "", "address of a running app, to save its data-health page")
 	flag.Parse()
 	time.Local = time.UTC // saved times do not depend on this machine
@@ -54,6 +55,7 @@ func main() {
 		if res.StatusCode != 200 {
 			log.Fatalf("%s: %s", res.Status, b)
 		}
+		b = lastSteps(b, *keep)
 		must(os.WriteFile(filepath.Join(*out, "pipeline.json"), b, 0o644))
 		return
 	}
@@ -158,4 +160,26 @@ func must(err error) {
 	if err != nil {
 		log.Fatal(err)
 	}
+}
+
+// lastSteps keeps only the newest part of the history, so a recording can leave
+// out the time before the stack settled. The page works out the length itself.
+func lastSteps(b []byte, keep time.Duration) []byte {
+	var p map[string]any
+	must(json.Unmarshal(b, &p))
+	h := p["history"].(map[string]any)
+	step := h["stepMs"].(float64)
+	n := int(float64(keep.Milliseconds()) / step)
+	for name, v := range h["lines"].(map[string]any) {
+		line := v.([]any)
+		if cut := len(line) - n; cut > 0 {
+			h["lines"].(map[string]any)[name] = line[cut:]
+			if name == "sent" { // the lines all have the same length
+				h["start"] = h["start"].(float64) + float64(cut)*step
+			}
+		}
+	}
+	out, err := json.Marshal(p)
+	must(err)
+	return out
 }

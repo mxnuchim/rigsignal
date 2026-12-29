@@ -5,6 +5,7 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   workers: 3,
+  retries: 1, // Chrome sometimes hangs while starting, before any page opens. Retried tests are still reported as flaky.
   timeout: 30_000,
   use: { channel: "chrome", locale: "en-GB", timezoneId: "UTC", trace: "retain-on-failure" },
   projects: [

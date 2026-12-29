@@ -7,7 +7,7 @@ import { usePipeline } from "@/data/queries";
 import type { Pipeline } from "@/data/types";
 import { cx } from "@/lib/cx";
 import { SERVICE, verdict } from "@/lib/health";
-import { bytes, dateTime, milliseconds, number } from "@/lib/format";
+import { bytes, dateTime, duration, milliseconds, number } from "@/lib/format";
 import { Page, Panel, Ready, Skeleton } from "@/ui/layout";
 import { Mark } from "@/ui/status";
 
@@ -27,6 +27,7 @@ function Loaded({ p }: { p: Pipeline }) {
   const v = verdict(p);
   const rate = (n: number | null | undefined) => (n == null ? "–" : number(n));
   const h = p.history;
+  const span = `Last ${duration((h.lines.sent.length * h.stepMs) / 1000)}`;
   const lines = useMemo(
     () => ({
       flow: [
@@ -81,11 +82,11 @@ function Loaded({ p }: { p: Pipeline }) {
         ))}
       </ol>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Panel title="Readings each second" note="Last 30 minutes. The two lines should overlap.">
+        <Panel title="Readings each second" note={`${span}. The two lines should overlap.`}>
           <Legend items={[{ name: "Sent", color: "var(--series-2)", kind: "dash" }, { name: "Stored", color: "var(--series-1)" }]} />
           <TimeChart title="Readings each second" start={h.start} stepMs={h.stepMs} lines={lines.flow} unit="readings/s" digits={0} link="data" zero />
         </Panel>
-        <Panel title="Time from pump to database" note={c.delayP50 != null && c.delayP95 != null ? `Now: typically ${milliseconds(c.delayP50)}, and 95% within ${milliseconds(c.delayP95)}` : "Last 30 minutes, in milliseconds"}>
+        <Panel title="Time from pump to database" note={c.delayP50 != null && c.delayP95 != null ? `${RECORDED ? "Then" : "Now"}: typically ${milliseconds(c.delayP50)}, and 95% within ${milliseconds(c.delayP95)}` : `${span}, in milliseconds`}>
           <Legend items={[{ name: "95% arrive within", color: "var(--series-2)", kind: "dash" }, { name: "Typical", color: "var(--series-1)" }]} />
           <TimeChart title="Time from pump to database" start={h.start} stepMs={h.stepMs} lines={lines.delay} unit="ms" digits={0} link="data" zero />
         </Panel>
