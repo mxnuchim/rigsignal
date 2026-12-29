@@ -5,6 +5,7 @@ import (
 	"io"
 	"math"
 	"math/rand/v2"
+	"slices"
 	"sort"
 
 	"rigsignal/internal/msg"
@@ -106,6 +107,31 @@ func Schedule(cfg Config, plan FaultPlan) []Fault {
 				out = append(out, f)
 				break
 			}
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Start < out[j].Start })
+	for i := range out {
+		out[i].ID = i + 1
+	}
+	return out
+}
+
+// AddFaults schedules more faults after tick skip, keeping clear of stations
+// and pumps that already have one at the time.
+func AddFaults(cfg Config, have []Fault, plan FaultPlan, skip int64) []Fault {
+	cfg.Seed++ // a different draw from the first schedule
+	out := slices.Clone(have)
+	for _, f := range Schedule(cfg, plan) {
+		f.Start += skip
+		f.End += skip
+		if f.RampEnd > 0 {
+			f.RampEnd += skip
+		}
+		if !slices.ContainsFunc(have, func(o Fault) bool {
+			same := o.Pump == f.Pump || o.Kind == LostStation || f.Kind == LostStation
+			return same && o.Station == f.Station && f.Start < o.End+3600 && o.Start < f.End+600
+		}) {
+			out = append(out, f)
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Start < out[j].Start })

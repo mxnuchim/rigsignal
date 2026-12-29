@@ -225,6 +225,11 @@ func runLive(ctx context.Context, o options, fs []sim.Fault) error {
 		http.Handle("/metrics", promhttp.Handler())
 		log.Print(http.ListenAndServe(o.metrics, nil))
 	}()
+	plant := sim.NewPlant(o.cfg, fs)
+	out := make([][sim.NumSignals]float64, o.cfg.Pumps())
+	for range o.skip { // continue a week that was already recorded
+		plant.Step(out)
+	}
 	start := time.Now().Add(2 * time.Second).Truncate(time.Second)
 	boot := start.UnixMilli()
 	gws := make([]*gateway, o.cfg.Stations)
@@ -243,15 +248,14 @@ func runLive(ctx context.Context, o options, fs []sim.Fault) error {
 	if d := time.Since(start); d > 0 { // connecting many gateways can take a while
 		start = time.Now().Add(time.Second).Truncate(time.Second)
 	}
-	meta, _ := json.Marshal(map[string]any{"start_ms": start.UnixMilli(), "seed": o.cfg.Seed, "world_seed": o.cfg.WorldSeed, "stations": o.cfg.Stations, "pumps_per_station": o.cfg.PumpsPer})
+	zero := start.Add(-time.Duration(o.skip) * time.Second) // the truth log counts from here
+	meta, _ := json.Marshal(map[string]any{"start_ms": zero.UnixMilli(), "seed": o.cfg.Seed, "world_seed": o.cfg.WorldSeed, "stations": o.cfg.Stations, "pumps_per_station": o.cfg.PumpsPer})
 	if err := os.WriteFile(filepath.Join(o.dir, "run.json"), meta, 0o644); err != nil {
 		return err
 	}
 
-	plant := sim.NewPlant(o.cfg, fs)
-	out := make([][sim.NumSignals]float64, o.cfg.Pumps())
 	var t int64
-	for ; (o.seconds == 0 || t < o.seconds) && ctx.Err() == nil; t++ {
+	for ; (o.seconds == 0 || t+o.skip < o.seconds) && ctx.Err() == nil; t++ {
 		at := start.Add(time.Duration(t) * time.Second)
 		if d := time.Until(at); d > 0 {
 			select {

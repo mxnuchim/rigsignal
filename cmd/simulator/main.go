@@ -21,6 +21,7 @@ import (
 type options struct {
 	cfg       sim.Config
 	seconds   int64
+	skip      int64
 	every     int64
 	dir       string
 	dropRate  float64
@@ -40,6 +41,8 @@ func main() {
 	flag.IntVar(&o.cfg.Stations, "stations", 5, "number of stations")
 	flag.IntVar(&o.cfg.PumpsPer, "pumps", 10, "pumps per station")
 	flag.Int64Var(&o.seconds, "seconds", 0, "length of run; 0 runs until stopped (live only)")
+	flag.Int64Var(&o.skip, "skip", 0, "live only: start this many seconds into the run")
+	extra := flag.Int("extra-per-kind", 0, "with -skip: also inject this many quick faults of each kind per day")
 	flag.Int64Var(&o.every, "every", 1, "file mode: keep one tick in N")
 	flag.StringVar(&o.dir, "out", "runs/live", "directory for truth log, ledger and data")
 	faults := flag.String("faults", "random", "random, none, or a scenario file")
@@ -66,6 +69,10 @@ func main() {
 	case "random":
 		n := int(math.Ceil(float64(*perKind) * float64(horizon) / 86400))
 		fs = sim.Schedule(o.cfg, sim.FaultPlan{PerKind: n, Ticks: horizon, Speed: *speed, Warmup: 120})
+		if *extra > 0 {
+			n := int(math.Ceil(float64(*extra) * float64(horizon-o.skip) / 86400))
+			fs = sim.AddFaults(o.cfg, fs, sim.FaultPlan{PerKind: n, Ticks: horizon - o.skip, Speed: 20, Warmup: 120}, o.skip)
+		}
 	default:
 		f, err := os.Open(*faults)
 		if err != nil {

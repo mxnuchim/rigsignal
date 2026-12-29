@@ -118,3 +118,32 @@ func TestScheduleHasNoOverlapOnAPump(t *testing.T) {
 		}
 	}
 }
+
+func TestAddedFaultsKeepClearOfOthers(t *testing.T) {
+	c := Config{WorldSeed: 7, Seed: 60, Stations: 5, PumpsPer: 10}
+	have := Schedule(c, FaultPlan{PerKind: 8, Ticks: 691200, Speed: 1, Warmup: 120})
+	all := AddFaults(c, have, FaultPlan{PerKind: 30, Ticks: 86400, Speed: 20, Warmup: 120}, 604800)
+	if len(all) < len(have)+200 {
+		t.Fatalf("only %d added", len(all)-len(have))
+	}
+	old := map[Fault]bool{}
+	for _, f := range have {
+		f.ID = 0
+		old[f] = true
+	}
+	for i, a := range all {
+		if i > 0 && a.Start < all[i-1].Start {
+			t.Fatal("not in order of time")
+		}
+		id := a
+		id.ID = 0
+		if !old[id] && (a.Start < 604920 || a.End > 691200) {
+			t.Fatalf("outside the live part: %+v", a)
+		}
+		for _, b := range all[:i] {
+			if a.Pump == b.Pump && a.Station == b.Station && a.Start < b.End && b.Start < a.End {
+				t.Fatalf("overlap: %+v %+v", a, b)
+			}
+		}
+	}
+}
