@@ -1,0 +1,22 @@
+# Alerts about the monitoring system itself. Pump alarms come from the detector.
+groups:
+  - name: pipeline
+    rules:
+      - alert: StationSilent
+        expr: time() - station_last_reading_timestamp_seconds > 60
+        for: 30s
+        annotations: { summary: "No data from {{ $labels.station }} for over a minute", runbook: docs/RUNBOOK-station-data-stopped.md }
+      - alert: StorageQueueGrowing
+        expr: rabbitmq_queue_messages{queue="q.storage"} > 10000 and deriv(rabbitmq_queue_messages{queue="q.storage"}[2m]) > 0
+        for: 2m
+        annotations: { summary: "The writer is falling behind" }
+      - alert: DeadLetters
+        expr: rabbitmq_queue_messages{queue="q.dead"} > 0
+        annotations: { summary: "Messages in the dead-letter queue need a person to look" }
+      - alert: BrokerDroppingReadings
+        expr: delta(mosquitto_sys{name="dropped"}[5m]) > 0
+        annotations: { summary: "Mosquitto is discarding messages: readings are being lost" }
+      - alert: ServiceDown
+        expr: up{job!="simulator"} == 0
+        for: 30s
+        annotations: { summary: "{{ $labels.job }} is not responding" }

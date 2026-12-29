@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - { name: Prometheus, uid: prom, type: prometheus, url: "http://prometheus:9090", isDefault: true, jsonData: { timeInterval: 5s } }
+  - name: TimescaleDB
+    uid: tsdb
+    type: postgres
+    url: timescaledb:5432
+    user: rig
+    secureJsonData: { password: rig-dev-only }
+    jsonData: { database: rigsignal, sslmode: disable, postgresVersion: 1700, timescaledb: true }

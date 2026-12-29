@@ -1,0 +1,1536 @@
+{
+ "budget": 0.02,
+ "tune_seeds": [
+  2001,
+  2002,
+  2003
+ ],
+ "test_seeds": [
+  3001,
+  3002,
+  3003,
+  3004,
+  3005
+ ],
+ "statistical": "ewma",
+ "chosen": {
+  "rules": {
+   "rules": true,
+   "ewma": false,
+   "cusum": false,
+   "limit_margin": 0.25,
+   "jump_sigmas": 8
+  },
+  "ewma": {
+   "rules": false,
+   "ewma": true,
+   "cusum": false,
+   "ewma_weight": 0.3,
+   "ewma_limit": 5.5
+  },
+  "cusum": {
+   "rules": false,
+   "ewma": false,
+   "cusum": true,
+   "cusum_slack": 1.5,
+   "cusum_limit": 100
+  },
+  "combined": {
+   "rules": true,
+   "ewma": true,
+   "cusum": false,
+   "ewma_weight": 0.3,
+   "ewma_limit": 5.5,
+   "limit_margin": 0.25,
+   "jump_sigmas": 8
+  }
+ },
+ "held_out": {
+  "rules": {
+   "kinds": {
+    "bearing_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2202.0,
+     "p90_delay_s": 4439.5,
+     "alarms_per_found": 1.57
+    },
+    "blockage": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 15.0,
+     "p90_delay_s": 15.0,
+     "alarms_per_found": 1.02
+    },
+    "impeller_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 16224.0,
+     "p90_delay_s": 22248.4,
+     "alarms_per_found": 1.15
+    },
+    "lost_sensor": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.0
+    },
+    "lost_station": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.25
+    },
+    "sensor_drift": {
+     "n": 60,
+     "found": 59,
+     "rate": 0.983,
+     "ci95": [
+      0.911,
+      0.997
+     ],
+     "median_delay_s": 12700.0,
+     "p90_delay_s": 22894.8,
+     "alarms_per_found": 1.31
+    },
+    "sensor_spike": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 0.0,
+     "p90_delay_s": 4.0,
+     "alarms_per_found": 1.0
+    },
+    "stuck": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 60.0,
+     "p90_delay_s": 60.0,
+     "alarms_per_found": 1.0
+    }
+   },
+   "confusion": {
+    "equipment": {
+     "equipment": 148,
+     "undetermined": 27,
+     "sensor": 5
+    },
+    "sensor": {
+     "sensor": 166,
+     "undetermined": 13,
+     "missed": 1
+    },
+    "connection": {
+     "connection": 120
+    }
+   },
+   "false_per_pump_day": 0.038,
+   "false_quiet": 19,
+   "quiet_pump_days": 500.0,
+   "false_all": 30,
+   "pump_days": 1000.0,
+   "priorities": {
+    "high": 148,
+    "low": 276,
+    "medium": 162
+   },
+   "worst_10min": 7,
+   "merit": [
+    0.9966,
+    -23508.2
+   ]
+  },
+  "ewma": {
+   "kinds": {
+    "bearing_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2375.5,
+     "p90_delay_s": 4101.7,
+     "alarms_per_found": 1.0
+    },
+    "blockage": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 77.0,
+     "p90_delay_s": 103.1,
+     "alarms_per_found": 1.0
+    },
+    "impeller_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2942.5,
+     "p90_delay_s": 5106.3,
+     "alarms_per_found": 1.03
+    },
+    "lost_sensor": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.0
+    },
+    "lost_station": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.05
+    },
+    "sensor_drift": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2760.5,
+     "p90_delay_s": 6846.1,
+     "alarms_per_found": 1.03
+    },
+    "sensor_spike": {
+     "n": 60,
+     "found": 33,
+     "rate": 0.55,
+     "ci95": [
+      0.425,
+      0.669
+     ],
+     "median_delay_s": 0.0,
+     "p90_delay_s": 0.0,
+     "alarms_per_found": 1.0
+    },
+    "stuck": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 60.0,
+     "p90_delay_s": 60.0,
+     "alarms_per_found": 1.03
+    }
+   },
+   "confusion": {
+    "equipment": {
+     "equipment": 180
+    },
+    "sensor": {
+     "sensor": 141,
+     "missed": 27,
+     "undetermined": 12
+    },
+    "connection": {
+     "connection": 120
+    }
+   },
+   "false_per_pump_day": 0.0,
+   "false_quiet": 0,
+   "quiet_pump_days": 500.0,
+   "false_all": 9,
+   "pump_days": 1000.0,
+   "priorities": {
+    "high": 180,
+    "low": 221,
+    "medium": 72
+   },
+   "worst_10min": 4,
+   "merit": [
+    0.91,
+    -18911.1
+   ]
+  },
+  "cusum": {
+   "kinds": {
+    "bearing_wear": {
+     "n": 60,
+     "found": 57,
+     "rate": 0.95,
+     "ci95": [
+      0.863,
+      0.983
+     ],
+     "median_delay_s": 2775.0,
+     "p90_delay_s": 4275.8,
+     "alarms_per_found": 1.0
+    },
+    "blockage": {
+     "n": 60,
+     "found": 46,
+     "rate": 0.767,
+     "ci95": [
+      0.646,
+      0.856
+     ],
+     "median_delay_s": 212.0,
+     "p90_delay_s": 295.5,
+     "alarms_per_found": 1.0
+    },
+    "impeller_wear": {
+     "n": 60,
+     "found": 58,
+     "rate": 0.967,
+     "ci95": [
+      0.886,
+      0.991
+     ],
+     "median_delay_s": 3165.0,
+     "p90_delay_s": 4773.400000000001,
+     "alarms_per_found": 1.0
+    },
+    "lost_sensor": {
+     "n": 60,
+     "found": 59,
+     "rate": 0.983,
+     "ci95": [
+      0.911,
+      0.997
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.0
+    },
+    "lost_station": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.17
+    },
+    "sensor_drift": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 3120.5,
+     "p90_delay_s": 5822.2,
+     "alarms_per_found": 1.0
+    },
+    "sensor_spike": {
+     "n": 60,
+     "found": 32,
+     "rate": 0.533,
+     "ci95": [
+      0.409,
+      0.654
+     ],
+     "median_delay_s": 0.0,
+     "p90_delay_s": 0.0,
+     "alarms_per_found": 1.03
+    },
+    "stuck": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 60.0,
+     "p90_delay_s": 60.0,
+     "alarms_per_found": 1.05
+    }
+   },
+   "confusion": {
+    "equipment": {
+     "missed": 19,
+     "equipment": 155,
+     "sensor": 6
+    },
+    "sensor": {
+     "sensor": 137,
+     "missed": 28,
+     "undetermined": 12,
+     "equipment": 3
+    },
+    "connection": {
+     "connection": 118,
+     "equipment": 1,
+     "missed": 1
+    }
+   },
+   "false_per_pump_day": 0.068,
+   "false_quiet": 34,
+   "quiet_pump_days": 500.0,
+   "false_all": 81,
+   "pump_days": 1000.0,
+   "priorities": {
+    "high": 164,
+    "low": 291,
+    "medium": 72
+   },
+   "worst_10min": 4,
+   "merit": [
+    0.8434,
+    -19134.5
+   ]
+  },
+  "combined": {
+   "kinds": {
+    "bearing_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2159.0,
+     "p90_delay_s": 3920.9,
+     "alarms_per_found": 1.17
+    },
+    "blockage": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 15.0,
+     "p90_delay_s": 15.0,
+     "alarms_per_found": 1.02
+    },
+    "impeller_wear": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2942.5,
+     "p90_delay_s": 5106.3,
+     "alarms_per_found": 1.03
+    },
+    "lost_sensor": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.0
+    },
+    "lost_station": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 14.0,
+     "p90_delay_s": 14.0,
+     "alarms_per_found": 1.25
+    },
+    "sensor_drift": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 2664.0,
+     "p90_delay_s": 6589.400000000001,
+     "alarms_per_found": 1.15
+    },
+    "sensor_spike": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 0.0,
+     "p90_delay_s": 4.0,
+     "alarms_per_found": 1.0
+    },
+    "stuck": {
+     "n": 60,
+     "found": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "median_delay_s": 60.0,
+     "p90_delay_s": 60.0,
+     "alarms_per_found": 1.03
+    }
+   },
+   "confusion": {
+    "equipment": {
+     "equipment": 180
+    },
+    "sensor": {
+     "sensor": 167,
+     "undetermined": 12,
+     "equipment": 1
+    },
+    "connection": {
+     "connection": 120
+    }
+   },
+   "false_per_pump_day": 0.038,
+   "false_quiet": 19,
+   "quiet_pump_days": 500.0,
+   "false_all": 39,
+   "pump_days": 1000.0,
+   "priorities": {
+    "high": 181,
+    "low": 275,
+    "medium": 102
+   },
+   "worst_10min": 7,
+   "merit": [
+    1.0,
+    -18836.1
+   ]
+  }
+ },
+ "winner": "ewma",
+ "best_single": "ewma",
+ "tuning": {
+  "rules": [
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.1,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 1.12,
+    "merit": [
+     0.9778,
+     -5010.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.1,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 1.12,
+    "merit": [
+     0.9778,
+     -5010.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.1,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 1.12,
+    "merit": [
+     0.9444,
+     -4960.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -6886.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -6888.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9332,
+     -6966.2
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     1.0,
+     -7377.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.5,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     1.0,
+     -7378.8
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": false,
+     "cusum": false,
+     "limit_margin": 0.5,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.9332,
+     -7204.7
+    ]
+   }
+  ],
+  "ewma": [
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 3
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.8444,
+     -19183.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 4
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.8444,
+     -19519.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 5.5
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.811,
+     -20031.2
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 3
+    },
+    "false_per_pump_day": 0.38,
+    "merit": [
+     0.8888,
+     -18526.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 4
+    },
+    "false_per_pump_day": 0.0133,
+    "merit": [
+     0.8888,
+     -18844.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 5.5
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.8888,
+     -19225.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 3
+    },
+    "false_per_pump_day": 1.7067,
+    "merit": [
+     0.9,
+     -18224.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 4
+    },
+    "false_per_pump_day": 0.1267,
+    "merit": [
+     0.9,
+     -18573.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 5.5
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.9,
+     -18925.1
+    ]
+   }
+  ],
+  "cusum": [
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 0.5,
+     "cusum_limit": 15
+    },
+    "false_per_pump_day": 9.9133,
+    "merit": [
+     0.3888,
+     -17786.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 0.5,
+     "cusum_limit": 40
+    },
+    "false_per_pump_day": 4.7067,
+    "merit": [
+     0.5332,
+     -18154.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 0.5,
+     "cusum_limit": 100
+    },
+    "false_per_pump_day": 1.36,
+    "merit": [
+     0.6222,
+     -18754.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1,
+     "cusum_limit": 15
+    },
+    "false_per_pump_day": 6.86,
+    "merit": [
+     0.7222,
+     -17998.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1,
+     "cusum_limit": 40
+    },
+    "false_per_pump_day": 2.1933,
+    "merit": [
+     0.7776,
+     -18410.1
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1,
+     "cusum_limit": 100
+    },
+    "false_per_pump_day": 0.3933,
+    "merit": [
+     0.8108,
+     -19064.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1.5,
+     "cusum_limit": 15
+    },
+    "false_per_pump_day": 3.1067,
+    "merit": [
+     0.8666,
+     -18208.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1.5,
+     "cusum_limit": 40
+    },
+    "false_per_pump_day": 0.6933,
+    "merit": [
+     0.8776,
+     -18615.5
+    ]
+   },
+   {
+    "settings": {
+     "rules": false,
+     "ewma": false,
+     "cusum": true,
+     "cusum_slack": 1.5,
+     "cusum_limit": 100
+    },
+    "false_per_pump_day": 0.0533,
+    "merit": [
+     0.8554,
+     -19234.5
+    ]
+   }
+  ],
+  "combined": [
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0133,
+    "merit": [
+     0.9556,
+     -1790.9
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9776,
+     -2013.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9888,
+     -2385.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.3867,
+    "merit": [
+     0.9888,
+     -1208.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.02,
+    "merit": [
+     0.9888,
+     -1520.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1845.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 1.7133,
+    "merit": [
+     0.9888,
+     -934.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.1333,
+    "merit": [
+     1.0,
+     -1277.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1597.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0133,
+    "merit": [
+     0.9556,
+     -1790.9
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9776,
+     -2013.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9888,
+     -2385.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.3867,
+    "merit": [
+     0.9888,
+     -1208.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.02,
+    "merit": [
+     0.9888,
+     -1520.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1845.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 1.7133,
+    "merit": [
+     0.9888,
+     -934.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.1333,
+    "merit": [
+     1.0,
+     -1277.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 10
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1597.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0133,
+    "merit": [
+     0.9666,
+     -1790.9
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9888,
+     -2013.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -2385.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.3867,
+    "merit": [
+     0.9888,
+     -1208.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.02,
+    "merit": [
+     0.9888,
+     -1520.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1845.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 3,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 1.7133,
+    "merit": [
+     0.9888,
+     -934.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 4,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.1333,
+    "merit": [
+     1.0,
+     -1277.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.25,
+     "jump_sigmas": 13
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     1.0,
+     -1597.7
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 3,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0067,
+    "merit": [
+     0.9556,
+     -1866.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 4,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.9776,
+     -2146.9
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.03,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     0.9888,
+     -2519.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 3,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.38,
+    "merit": [
+     0.9888,
+     -1231.2
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 4,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0133,
+    "merit": [
+     0.9888,
+     -1541.4
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.1,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     1.0,
+     -1921.0
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 3,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 1.7067,
+    "merit": [
+     0.9888,
+     -934.6
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 4,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.1267,
+    "merit": [
+     1.0,
+     -1282.3
+    ]
+   },
+   {
+    "settings": {
+     "rules": true,
+     "ewma": true,
+     "cusum": false,
+     "ewma_weight": 0.3,
+     "ewma_limit": 5.5,
+     "limit_margin": 0.5,
+     "jump_sigmas": 8
+    },
+    "false_per_pump_day": 0.0,
+    "merit": [
+     1.0,
+     -1632.4
+    ]
+   }
+  ]
+ },
+ "seconds": 826
+}

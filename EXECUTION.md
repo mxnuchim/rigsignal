@@ -4,3 +4,7 @@
 - 2026-12-29 20:28 WAT: git init; pulled base images; wrote docs/DESIGN.md with targets fixed before measurement.
 - 2026-12-29 20:42 WAT: Simulator (repeatable by hash), ingest, writer, schema and compose stack built; pipeline ran end to end first time.
 - 2026-12-29 20:42 WAT: Loss tests at 2,000 readings/s: graceful 0 lost, SIGKILL 0 lost, database outage 0 lost with exactly 3 bad messages dead-lettered, control (no confirms) 80 lost.
+- 2026-12-29 20:49 WAT: Detection engine and alarm logic written, 10 tests pass. Scoring run started.
+- 2026-12-29 20:49 WAT: User queued the next phase: product UI overhaul (landing page + web app). Plan it for approval AFTER load test, runbook and README. ui-ux-pro-max skill was already installed; 21st MCP added at user scope.
+- 2026-12-29 21:04 WAT: First scoring attempt missed the false-alarm budget for rules and combined (0.038 on held-out seeds). Fixed a level-reset bug after outages, widened the grid, tripled fault-free tuning days, moved to fresh held-out seeds 4001-4005. Kept the first result in results/detection-first-attempt.json.
+- 2026-12-29 21:04 WAT: Written, not yet run: live detector, alarmctl, Prometheus rules, Grafana dashboards, load test, runbook, report generator.

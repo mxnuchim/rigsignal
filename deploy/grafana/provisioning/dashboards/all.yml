@@ -1,0 +1,2 @@
+apiVersion: 1
+providers: [{ name: rigsignal, type: file, allowUiUpdates: false, options: { path: /dashboards } }]

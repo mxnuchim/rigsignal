@@ -1,0 +1,646 @@
+{
+ "uid": "pumps",
+ "title": "RigSignal: pumps",
+ "panels": [
+  {
+   "id": 13,
+   "type": "table",
+   "title": "Open alarms",
+   "description": "Highest priority first. Low priority is the maintenance list.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT priority AS \"Priority\", station AS \"Station\", coalesce(pump, 'all') AS \"Pump\", message AS \"What is wrong\",\n CASE WHEN shelved_until IS NOT NULL THEN 'shelved' WHEN state = 'returned' THEN 'cleared, not acknowledged' ELSE state END AS \"State\", raised_at AS \"Raised\"\n FROM alarms WHERE state <> 'normal' ORDER BY (state = 'returned'), array_position(ARRAY['high','medium','low'], priority), raised_at DESC LIMIT 100",
+     "rawQuery": true,
+     "format": "table",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Priority"
+      },
+      "properties": [
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "high": {
+            "text": "\u25b2 High",
+            "color": "#eb6263",
+            "index": 0
+           },
+           "medium": {
+            "text": "\u25cf Medium",
+            "color": "#d28e05",
+            "index": 1
+           },
+           "low": {
+            "text": "\u25bd Low",
+            "color": "#338ced",
+            "index": 2
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "What is wrong"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 420
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Station"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Pump"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 70
+       }
+      ]
+     }
+    ]
+   },
+   "options": {}
+  },
+  {
+   "id": 14,
+   "type": "state-timeline",
+   "title": "Station links",
+   "description": "From MQTT birth and last-will messages.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 8,
+    "h": 9
+   },
+   "targets": [
+    {
+     "refId": "{{station}}",
+     "expr": "station_online",
+     "legendFormat": "{{station}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "thresholds"
+     },
+     "custom": {},
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#eb6263",
+        "value": null
+       },
+       {
+        "color": "#0aac23",
+        "value": 1
+       }
+      ]
+     },
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "Link down",
+         "color": "#eb6263"
+        },
+        "1": {
+         "text": "Online",
+         "color": "#0aac23"
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {
+    "showValue": "never",
+    "mergeValues": true,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "Discharge pressure (bar): $station $pump",
+   "description": "Good readings only.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"pressure\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'pressure' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pressurebar",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": null
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "timeseries",
+   "title": "Flow (m\u00b3/h): $station $pump",
+   "description": "Good readings only.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 9,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"flow\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'flow' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": null
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Temperature (\u00b0C): $station $pump",
+   "description": "Good readings only.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 17,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"temperature\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'temperature' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": null
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "type": "timeseries",
+   "title": "Vibration (mm/s RMS): $station $pump",
+   "description": "Good readings only.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 17,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket($__interval, r.ts) AS time, avg(r.value) AS \"vibration\" FROM readings r JOIN sensors s ON s.id = r.sensor_id WHERE s.station = '$station' AND s.pump = '$pump' AND s.signal = 'vibration' AND r.quality = 0 AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": null
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "Readings marked bad, per minute: $station $pump",
+   "description": "Impossible or empty values. They are stored but left out of the charts above.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 25,
+    "w": 12,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket('1 minute', r.ts) AS time, count(*) FILTER (WHERE r.quality = 2) AS \"Bad readings\" FROM readings r JOIN sensors s ON s.id = r.sensor_id\n WHERE s.station = '$station' AND s.pump = '$pump' AND $__timeFilter(r.ts) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "Alarms raised, per 10 minutes, all stations",
+   "description": "More than 10 in 10 minutes is a flood for one operator.",
+   "datasource": {
+    "type": "postgres",
+    "uid": "tsdb"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 25,
+    "w": 12,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "rawSql": "SELECT time_bucket('10 minutes', at) AS time, count(*) AS \"Alarms raised\" FROM alarm_journal WHERE event = 'raised' AND $__timeFilter(at) GROUP BY 1 ORDER BY 1",
+     "rawQuery": true,
+     "format": "time_series",
+     "datasource": {
+      "type": "postgres",
+      "uid": "tsdb"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#338ced"
+     },
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "axisSoftMin": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#0aac23",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    },
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom"
+    }
+   }
+  }
+ ],
+ "schemaVersion": 39,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "timezone": "browser",
+ "editable": false,
+ "graphTooltip": 1,
+ "templating": {
+  "list": [
+   {
+    "name": "station",
+    "label": "Station",
+    "type": "query",
+    "datasource": {
+     "type": "postgres",
+     "uid": "tsdb"
+    },
+    "query": "SELECT DISTINCT station FROM sensors ORDER BY 1",
+    "definition": "SELECT DISTINCT station FROM sensors ORDER BY 1",
+    "refresh": 1,
+    "sort": 1
+   },
+   {
+    "name": "pump",
+    "label": "Pump",
+    "type": "query",
+    "datasource": {
+     "type": "postgres",
+     "uid": "tsdb"
+    },
+    "query": "SELECT DISTINCT pump FROM sensors WHERE station = '$station' ORDER BY 1",
+    "definition": "SELECT DISTINCT pump FROM sensors WHERE station = '$station' ORDER BY 1",
+    "refresh": 1,
+    "sort": 1
+   }
+  ]
+ },
+ "links": [
+  {
+   "title": "Pipeline",
+   "type": "link",
+   "url": "/d/pipeline",
+   "keepTime": true
+  }
+ ]
+}

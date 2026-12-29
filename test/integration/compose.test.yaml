@@ -6,3 +6,6 @@ services:
   writer: { ports: !reset [] }
   ingest: { ports: !reset [] }
   simulator: { ports: !reset [] }
+  detector: { ports: !reset [] }
+  prometheus: { ports: !reset [] }
+  grafana: { ports: !reset [] }

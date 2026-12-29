@@ -69,3 +69,14 @@ CREATE TABLE IF NOT EXISTS alarm_journal (
 );
 --;
 CREATE INDEX IF NOT EXISTS alarm_journal_at ON alarm_journal (at DESC);
+--;
+-- Operator actions, picked up by the detector, which owns alarm state.
+CREATE TABLE IF NOT EXISTS alarm_commands (
+  id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  at      timestamptz NOT NULL DEFAULT now(),
+  key     text NOT NULL,
+  action  text NOT NULL CHECK (action IN ('ack', 'shelve')),
+  seconds integer NOT NULL DEFAULT 0,
+  who     text NOT NULL,
+  done    boolean NOT NULL DEFAULT false
+);

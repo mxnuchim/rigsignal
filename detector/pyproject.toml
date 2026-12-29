@@ -1,0 +1,13 @@
+[project]
+name = "rigdetect"
+version = "0.1.0"
+description = "Fault detection and alarms for RigSignal"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2", "orjson>=3", "pika>=1.3", "psycopg[binary]>=3.2", "prometheus-client>=0.21"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
