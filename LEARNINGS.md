@@ -26,3 +26,5 @@
 - 2026-12-30 00:06 WAT: Go's ServeMux rejects "GET /" next to "/api/". Register the catch-all as "/".
 - 2026-12-30 00:29 WAT: Playwright with installed Chrome sometimes hangs while Chrome starts ("browser.newContext: Test ended", 30 s). No page has opened yet, so it is not the app. One retry, still reported as flaky.
 - 2026-12-30 00:29 WAT: Bring the stack down with `docker compose --profile history down -v`, or the commission volume stays in use.
+- 2026-12-30 03:52 WAT: Localhost hides slow-network bugs. Run the browser tests against the deployed site too: HOSTED_URL=https://rigsignal.vercel.app npx playwright test --project=recorded --trace off
+- 2026-12-30 03:52 WAT: Under 1 GB free, Playwright traces fill the disk (ENOSPC) and fail unrelated tests. Use --trace off and stop the stack first.

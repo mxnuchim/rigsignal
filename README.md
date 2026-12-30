@@ -1,5 +1,7 @@
 # RigSignal
 
+**Live demo (recorded, simulated data): https://rigsignal.vercel.app**
+
 RigSignal collects simulated sensor data from 5 pump stations (50 pumps), survives failures without losing readings, tells a bad sensor from a failing pump, and raises a small number of alarms.
 
 It is a portfolio project in Go and Python. **All data is simulated.** Every number below was measured on one laptop (Apple M1, 8 GB, Docker limited to 4 GB) and is generated from files in [`results/`](results).
@@ -66,7 +68,7 @@ docker compose exec detector python -m rigdetect.alarmctl list
 - There is no sign-in. The name on an acknowledgement is whatever was typed.
 - The browser never changes an alarm itself. The API queues a command, and the detector acts on it.
 
-**Hosted version.** `npm run build:recorded` in `web/` builds the same app on a saved week with no pipeline behind it. It says it is recorded, and acknowledgements stay in the browser tab. [`web/vercel.json`](web/vercel.json) sets it up for Vercel, with `web` as the root folder.
+**Hosted version.** https://rigsignal.vercel.app shows a saved, simulated week. `npm run build:recorded` in `web/` builds the same app on a saved week with no pipeline behind it. It says it is recorded, and acknowledgements stay in the browser tab. [`web/vercel.json`](web/vercel.json) sets it up for Vercel, with `web` as the root folder.
 
 ## How it works
 

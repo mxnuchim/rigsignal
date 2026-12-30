@@ -134,6 +134,17 @@ test("search finds pumps and alarms by keyboard", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "S04 P09" })).toBeVisible();
 });
 
+test("search remembers Enter on a slow connection", async ({ page }) => {
+  await page.goto("/app/results");
+  await page.route("**/recording/**", async (r) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await r.continue();
+  });
+  await page.getByRole("searchbox", { name: /Find a pump/ }).fill("s04 p09");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1, name: "S04 P09" })).toBeVisible({ timeout: 10_000 });
+});
+
 test("theme is kept", async ({ page }) => {
   await page.goto("/app");
   await page.getByRole("button", { name: "Settings" }).click();

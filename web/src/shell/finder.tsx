@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useId, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAlarms, usePumps } from "@/data/queries";
 import type { Condition } from "@/data/types";
@@ -19,12 +19,15 @@ export function Finder() {
   const [q, setQ] = useState("");
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
+  const [early, setEarly] = useState(false); // Enter was pressed before the results arrived
   const go = useNavigate();
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
   const on = q.trim().length > 0;
   const pumps = usePumps(on);
   const alarms = useAlarms({ q: q.trim(), size: 5 }, on);
+
+  const loading = on && (pumps.isPending || alarms.isPending);
 
   const hits = useMemo<Hit[]>(() => {
     if (!on) return [];
@@ -40,29 +43,35 @@ export function Finder() {
   }, [on, q, pumps.data, alarms.data]);
 
   const pick = (h: Hit | undefined) => {
+    setEarly(false);
     if (!h) return;
     setQ("");
     setOpen(false);
     go(h.to);
   };
+  useEffect(() => {
+    if (early && !loading) pick(hits[at]);
+  });
   const keys = (e: KeyboardEvent) => {
     if (e.key === "ArrowDown") setAt((i) => Math.min(i + 1, hits.length - 1));
     else if (e.key === "ArrowUp") setAt((i) => Math.max(i - 1, 0));
-    else if (e.key === "Enter") pick(hits[at]);
-    else if (e.key === "Escape") setOpen(false);
-    else return;
+    else if (e.key === "Enter") loading ? setEarly(true) : pick(hits[at]);
+    else if (e.key === "Escape") {
+      setOpen(false);
+      setEarly(false);
+    } else return;
     e.preventDefault();
   };
   return (
     <div ref={box} className="relative w-full max-w-md" onKeyDown={keys} onFocus={() => setOpen(true)} onBlur={(e) => !box.current?.contains(e.relatedTarget) && setOpen(false)}>
-      <SearchField label="Find a pump, station or alarm" placeholder="Find a pump or alarm" value={q} onChange={(v) => { setQ(v); setAt(0); setOpen(true); }} />
+      <SearchField label="Find a pump, station or alarm" placeholder="Find a pump or alarm" value={q} onChange={(v) => { setQ(v); setAt(0); setOpen(true); setEarly(false); }} />
       {on && open && (
         <div className="absolute inset-x-0 top-full z-40 mt-1 max-h-[70dvh] min-w-72 overflow-auto rounded-md border border-rule bg-surface p-1 shadow-float">
           <p role="status" className="sr-only">
             {hits.length} results
           </p>
           {hits.length === 0 ? (
-            <p className="px-3 py-3 text-mute">{pumps.isPending || alarms.isPending ? "Searching" : `Nothing matches “${q}”. Try a pump such as S02 P01.`}</p>
+            <p className="px-3 py-3 text-mute">{loading ? "Searching" : `Nothing matches “${q}”. Try a pump such as S02 P01.`}</p>
           ) : (
             <ul id={id}>
               {hits.map((h, i) => (
